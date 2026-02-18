@@ -8,7 +8,7 @@
 
 ## Overview
 
-This orchestrator session coordinates the implementation of the Olive Blessed Hands International School Result Management System - a comprehensive platform for digitizing score entry, report card generation, and performance analytics.
+This orchestrator session coordinates the implementation of the Olive Blessed Crest Academy Result Management System - a comprehensive platform for digitizing score entry, report card generation, and performance analytics.
 
 ---
 

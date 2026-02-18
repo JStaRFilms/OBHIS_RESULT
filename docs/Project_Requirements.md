@@ -3,7 +3,7 @@
 ## Project Overview
 
 **Name:** OBHIS Result Management System (OBHIS-RMS)  
-**Mission:** A comprehensive result management system for Olive Blessed Hands International School that digitizes score entry, report card generation, and performance analytics.  
+**Mission:** A comprehensive result management system for Olive Blessed Crest Academyes score entry, report card generation, and performance analytics.  
 **Tech Stack:** Next.js 15, TypeScript, Tailwind CSS v4, Prisma ORM, PostgreSQL, Puppeteer (PDF), Zustand (State)
 
 ---
@@ -11,7 +11,7 @@
 ## System Context
 
 ### School Information
-- **School:** Olive Blessed Hands International School
+- **School:** Olive Blessed Crest Academy
 - **Location:** Plot 1 Collins Street, Federal Housing Estate M
 - **Contact:** obhschool@gmail.com, +234-803-445-8352
 
