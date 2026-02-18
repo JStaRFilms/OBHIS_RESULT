@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Olive Blessed Crest Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f4f7ed', 100: '#e6edd8', 200: '#cbdcb0', 300: '#a8c57e', 400: '#84aa53', 500: '#648e35', 600: '#4e7029', 700: '#3e5924', 800: '#334821', 900: '#2b3c1f' },
+                        neutral: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' },
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Lora', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-neutral-50 h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- Login Card -->
+    <div class="bg-white p-8 rounded-xl shadow-lg border border-neutral-200 w-full max-w-md">
+
+        <!-- Branding -->
+        <div class="text-center mb-8">
+            <div
+                class="w-16 h-16 bg-primary-600 rounded-xl flex items-center justify-center text-white font-serif font-bold text-2xl mx-auto mb-4 shadow-sm">
+                OB
+            </div>
+            <h1 class="text-2xl font-serif font-bold text-primary-900">Olive Blessed Crest</h1>
+            <p class="text-sm font-semibold text-primary-600 uppercase tracking-widest mt-1">Academy</p>
+            <p class="text-neutral-500 text-sm mt-4">Sign in to access result management</p>
+        </div>
+
+        <!-- Form -->
+        <form class="space-y-5">
+            <div>
+                <label class="block text-sm font-medium text-neutral-700 mb-1">Email Address</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                            </path>
+                        </svg>
+                    </div>
+                    <input type="email"
+                        class="w-full pl-10 px-3 py-2 border border-neutral-300 rounded-md shadow-sm placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                        placeholder="you@obhis.com">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-neutral-700 mb-1">Password</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                            </path>
+                        </svg>
+                    </div>
+                    <input type="password"
+                        class="w-full pl-10 px-3 py-2 border border-neutral-300 rounded-md shadow-sm placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                        placeholder="••••••••">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <input id="remember-me" name="remember-me" type="checkbox"
+                        class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-neutral-300 rounded">
+                    <label for="remember-me" class="ml-2 block text-sm text-neutral-600">Remember me</label>
+                </div>
+
+                <div class="text-sm">
+                    <a href="#" class="font-medium text-primary-600 hover:text-primary-500">Forgot password?</a>
+                </div>
+            </div>
+
+            <div>
+                <button type="submit"
+                    class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors">
+                    Sign in
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-6 text-center text-xs text-neutral-400">
+            &copy; 2026 Olive Blessed Crest Academy. All rights reserved.
+        </div>
+    </div>
+
+</body>
+
+</html>

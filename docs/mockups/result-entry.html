@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Entry - OBHIS-RMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f4f7ed', 100: '#e6edd8', 200: '#cbdcb0', 300: '#a8c57e', 400: '#84aa53', 500: '#648e35', 600: '#4e7029', 700: '#3e5924', 800: '#334821', 900: '#2b3c1f' },
+                        neutral: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' },
+                        success: { 50: '#f0fdf4', 500: '#22c55e', 700: '#15803d' },
+                        warning: { 50: '#fefce8', 500: '#eab308', 700: '#a16207' },
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Lora', 'serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Spreadhseet-like interactions */
+        input:focus {
+            @apply bg-white ring-2 ring-primary-500 z-10;
+        }
+
+        .cell-input {
+            @apply w-full h-full px-2 py-1 text-center bg-transparent border-none focus:ring-0 outline-none;
+        }
+
+        td {
+            @apply p-0 border-r border-b border-neutral-200 h-10 relative;
+        }
+
+        td:first-child {
+            @apply border-l;
+        }
+
+        th {
+            @apply bg-neutral-100 px-2 py-2 text-xs font-semibold text-neutral-600 border-r border-b border-neutral-200 sticky top-0 z-10;
+        }
+    </style>
+</head>
+
+<body class="bg-neutral-50 h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="h-16 bg-white border-b border-neutral-200 flex items-center justify-between px-6 flex-shrink-0">
+        <div class="flex items-center gap-4">
+            <a href="#" class="text-neutral-500 hover:text-neutral-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+            </a>
+            <div>
+                <h1 class="text-lg font-bold text-neutral-900 leading-tight">Mathematics</h1>
+                <p class="text-xs text-neutral-500">JSS 1 Gold • 2025/2026 Second Term</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-xs text-neutral-400 mr-2" id="save-status">Last saved: 2 mins ago</span>
+            <button
+                class="px-4 py-2 bg-white border border-neutral-300 text-neutral-700 font-medium rounded-md text-sm hover:bg-neutral-50">
+                Save Draft
+            </button>
+            <button
+                class="px-4 py-2 bg-primary-600 text-white font-medium rounded-md text-sm hover:bg-primary-700 shadow-sm flex items-center">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Submit Scores
+            </button>
+        </div>
+    </header>
+
+    <!-- Tabs -->
+    <div class="bg-white border-b border-neutral-200 px-6 flex-shrink-0">
+        <nav class="-mb-px flex space-x-6">
+            <a href="#"
+                class="border-primary-500 text-primary-600 whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm">
+                Academic Scores
+            </a>
+            <a href="#"
+                class="border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300 whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm">
+                Psychomotor Skills
+            </a>
+            <a href="#"
+                class="border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300 whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm">
+                Affective Domain
+            </a>
+        </nav>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="bg-neutral-50 border-b border-neutral-200 px-6 py-2 flex items-center justify-between flex-shrink-0">
+        <div class="text-xs text-neutral-500">
+            <strong>Tip:</strong> Use <kbd
+                class="px-1 py-0.5 bg-white border border-neutral-300 rounded text-xs font-sans">Enter</kbd> to move
+            down, <kbd class="px-1 py-0.5 bg-white border border-neutral-300 rounded text-xs font-sans">Tab</kbd> to
+            move right.
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="relative">
+                <input type="text" placeholder="Filter student..."
+                    class="pl-8 pr-2 py-1 text-sm border border-neutral-300 rounded-md w-48 focus:ring-1 focus:ring-primary-500 focus:border-primary-500">
+                <svg class="w-4 h-4 text-neutral-400 absolute left-2 top-1.5" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Spreadsheet -->
+    <div class="flex-1 overflow-auto bg-white">
+        <table class="w-full text-sm border-separate border-spacing-0">
+            <thead>
+                <tr>
+                    <th class="w-12 text-center bg-neutral-100">SN</th>
+                    <th class="w-24 text-left bg-neutral-100">Reg No</th>
+                    <th
+                        class="w-64 text-left bg-neutral-100 sticky left-0 z-20 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
+                        Student Name</th>
+
+                    <th class="w-20 text-center text-neutral-700 bg-neutral-50 border-l border-primary-200">CA 1 <span
+                            class="block text-[10px] text-neutral-400 font-normal">(20)</span></th>
+                    <th class="w-20 text-center text-neutral-700 bg-neutral-50">CA 2 <span
+                            class="block text-[10px] text-neutral-400 font-normal">(20)</span></th>
+                    <th class="w-20 text-center text-neutral-700 bg-neutral-50">CA 3 <span
+                            class="block text-[10px] text-neutral-400 font-normal">(20)</span></th>
+                    <th class="w-20 text-center text-neutral-900 font-bold bg-neutral-50 border-r border-primary-200">
+                        Exam <span class="block text-[10px] text-neutral-400 font-normal">(40)</span></th>
+
+                    <th class="w-20 text-center bg-primary-50 font-bold text-primary-900">Total <span
+                            class="block text-[10px] text-primary-400 font-normal">(100)</span></th>
+                    <th class="w-20 text-center bg-neutral-100">Grade</th>
+                    <th class="w-16 text-center bg-neutral-100">Pos</th>
+                </tr>
+            </thead>
+            <tbody class="text-neutral-800">
+                <!-- Row 1 -->
+                <tr class="group hover:bg-neutral-50">
+                    <td class="bg-neutral-50 text-center text-neutral-400 text-xs">1</td>
+                    <td class="font-mono text-xs text-neutral-500 px-2">OB/24/001</td>
+                    <td
+                        class="font-medium px-2 sticky left-0 bg-white group-hover:bg-neutral-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
+                        Adewale, Tolu</td>
+
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="16" max="20"></td>
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="18" max="20"></td>
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="17" max="20"></td>
+                    <td class="bg-neutral-50 font-semibold"><input type="number" class="cell-input" value="30" max="40">
+                    </td>
+
+                    <td class="bg-primary-50 text-center font-bold text-primary-900">81</td>
+                    <td class="text-center"><span class="text-success-700 font-bold">A</span></td>
+                    <td class="text-center text-neutral-500">1st</td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr class="group hover:bg-neutral-50">
+                    <td class="bg-neutral-50 text-center text-neutral-400 text-xs">2</td>
+                    <td class="font-mono text-xs text-neutral-500 px-2">OB/24/002</td>
+                    <td
+                        class="font-medium px-2 sticky left-0 bg-white group-hover:bg-neutral-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
+                        Bassey, Effiong</td>
+
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="12" max="20"></td>
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="14" max="20"></td>
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="10" max="20"></td>
+                    <td class="bg-neutral-50 font-semibold"><input type="number" class="cell-input" value="27" max="40">
+                    </td>
+
+                    <td class="bg-primary-50 text-center font-bold text-primary-900">63</td>
+                    <td class="text-center"><span class="text-neutral-700 font-bold">B</span></td>
+                    <td class="text-center text-neutral-500">2nd</td>
+                </tr>
+
+                <!-- Row 3 (Active) -->
+                <tr class="ring-2 ring-primary-500 z-10 relative">
+                    <td class="bg-primary-50 text-center text-primary-700 text-xs font-bold">3</td>
+                    <td class="font-mono text-xs text-neutral-500 px-2 bg-primary-50">OB/24/003</td>
+                    <td class="font-medium px-2 sticky left-0 bg-primary-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
+                        Chukwu, Emeka</td>
+
+                    <td class="bg-white"><input type="number" class="cell-input focus:bg-primary-50" value=""
+                            placeholder="-" max="20" autofocus></td>
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="" placeholder="-" max="20">
+                    </td>
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="" placeholder="-" max="20">
+                    </td>
+                    <td class="bg-neutral-50 font-semibold"><input type="number" class="cell-input" value=""
+                            placeholder="-" max="40"></td>
+
+                    <td class="bg-primary-50 text-center font-bold text-neutral-400">-</td>
+                    <td class="text-center">-</td>
+                    <td class="text-center text-neutral-500">-</td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr class="group hover:bg-neutral-50">
+                    <td class="bg-neutral-50 text-center text-neutral-400 text-xs">4</td>
+                    <td class="font-mono text-xs text-neutral-500 px-2">OB/24/004</td>
+                    <td
+                        class="font-medium px-2 sticky left-0 bg-white group-hover:bg-neutral-50 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.1)]">
+                        Dare, Funke</td>
+
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="" placeholder="-" max="20">
+                    </td>
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="" placeholder="-" max="20">
+                    </td>
+                    <td class="bg-neutral-50"><input type="number" class="cell-input" value="" placeholder="-" max="20">
+                    </td>
+                    <td class="bg-neutral-50 font-semibold"><input type="number" class="cell-input" value=""
+                            placeholder="-" max="40"></td>
+
+                    <td class="bg-primary-50 text-center font-bold text-neutral-400">-</td>
+                    <td class="text-center">-</td>
+                    <td class="text-center text-neutral-500">-</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer Status -->
+    <div
+        class="h-8 bg-neutral-100 border-t border-neutral-200 flex items-center justify-between px-4 text-xs text-neutral-500 flex-shrink-0">
+        <span>Draft saved locally</span>
+        <span>4 Students loaded</span>
+    </div>
+
+</body>
+
+</html>

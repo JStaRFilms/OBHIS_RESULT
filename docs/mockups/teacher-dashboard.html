@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - OBHIS-RMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f4f7ed', 100: '#e6edd8', 200: '#cbdcb0', 300: '#a8c57e', 400: '#84aa53', 500: '#648e35', 600: '#4e7029', 700: '#3e5924', 800: '#334821', 900: '#2b3c1f' },
+                        neutral: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' },
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Lora', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-neutral-50 h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-neutral-200 h-16 flex items-center justify-between px-6 shadow-sm z-20">
+        <div class="flex items-center gap-4">
+            <span class="text-xl font-serif font-bold text-primary-900">OBHIS RMS</span>
+            <span class="h-6 w-px bg-neutral-200"></span>
+            <span class="text-sm font-medium text-neutral-500">Teacher Portal</span>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-sm font-medium text-neutral-700">Miss Chinelo</span>
+            <div
+                class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs">
+                MC</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-auto p-6 md:p-8">
+
+        <div class="max-w-7xl mx-auto">
+
+            <div class="mb-8">
+                <h1 class="text-2xl font-bold text-neutral-900">Welcome Back, Miss Chinelo</h1>
+                <p class="text-neutral-500 text-sm mt-1">Form Teacher: JSS 1 Gold • Current Session: 2025/2026 (2nd
+                    Term)</p>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <!-- Stat 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-neutral-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-neutral-500 text-xs font-bold uppercase tracking-wider mb-1">My Class
+                                Students</p>
+                            <h3 class="text-3xl font-bold text-neutral-900">24</h3>
+                        </div>
+                        <div class="p-3 bg-blue-50 text-blue-600 rounded-full">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-neutral-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-neutral-500 text-xs font-bold uppercase tracking-wider mb-1">Results Pending
+                            </p>
+                            <h3 class="text-3xl font-bold text-yellow-600">3</h3>
+                        </div>
+                        <div class="p-3 bg-yellow-50 text-yellow-600 rounded-full">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-neutral-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-neutral-500 text-xs font-bold uppercase tracking-wider mb-1">Approved Results
+                            </p>
+                            <h3 class="text-3xl font-bold text-green-600">5</h3>
+                        </div>
+                        <div class="p-3 bg-green-50 text-green-600 rounded-full">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tasks / Assignments -->
+            <div class="bg-white rounded-lg border border-neutral-200 shadow-sm mb-6">
+                <div class="p-4 border-b border-neutral-200 bg-gray-50">
+                    <h3 class="font-bold text-neutral-900">Your Subjects & Classes</h3>
+                </div>
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+                    <!-- Card 1 -->
+                    <div
+                        class="border border-neutral-200 rounded-lg p-4 hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-yellow-400"></div>
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-bold text-neutral-900">Mathematics</h4>
+                                <p class="text-sm text-neutral-500">JSS 1 Gold</p>
+                            </div>
+                            <span
+                                class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs font-bold rounded">Pending</span>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <a href="result-entry.html"
+                                class="flex-1 text-center px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded hover:bg-primary-700">Enter
+                                Results</a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div
+                        class="border border-neutral-200 rounded-lg p-4 hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-yellow-400"></div>
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-bold text-neutral-900">English Language</h4>
+                                <p class="text-sm text-neutral-500">JSS 1 Gold</p>
+                            </div>
+                            <span
+                                class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs font-bold rounded">Pending</span>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button
+                                class="flex-1 px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded hover:bg-primary-700">Enter
+                                Results</button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div
+                        class="border border-neutral-200 rounded-lg p-4 hover:shadow-md transition-shadow relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-green-500"></div>
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h4 class="font-bold text-neutral-900">Civic Education</h4>
+                                <p class="text-sm text-neutral-500">JSS 1 Gold</p>
+                            </div>
+                            <span
+                                class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded">Approved</span>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button
+                                class="flex-1 px-4 py-2 bg-neutral-100 text-neutral-600 text-sm font-medium rounded hover:bg-neutral-200">View
+                                Results</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Form Teacher Area -->
+            <div class="bg-white rounded-lg border border-neutral-200 shadow-sm">
+                <div class="p-4 border-b border-neutral-200 bg-gray-50 flex justify-between items-center">
+                    <h3 class="font-bold text-neutral-900">Form Teacher Actions (JSS 1 Gold)</h3>
+                    <button class="text-primary-600 text-xs font-medium hover:underline">View Class Broadsheet</button>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div
+                            class="p-4 border border-dashed border-neutral-300 rounded-lg flex items-center gap-3 cursor-pointer hover:bg-neutral-50">
+                            <div
+                                class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-neutral-900">Enter Class Comments</h4>
+                                <p class="text-xs text-neutral-500">Add end-of-term remarks for students.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="p-4 border border-dashed border-neutral-300 rounded-lg flex items-center gap-3 cursor-pointer hover:bg-neutral-50">
+                            <div
+                                class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-neutral-900">Mark Attendance</h4>
+                                <p class="text-xs text-neutral-500">Update total attendance records.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

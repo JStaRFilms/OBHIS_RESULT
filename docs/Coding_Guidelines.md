@@ -380,6 +380,161 @@ function calculateGrade(score: number): string {
 }
 ```
 
+### Subject-Centric Score Entry Pattern
+
+> **CRITICAL**: The result entry system follows a **Subject-Centric** approach.
+> 
+> See [`docs/design/Result_Management_Logic.md`](design/Result_Management_Logic.md) for full details.
+
+```typescript
+// ✅ CORRECT: Subject-Centric Entry
+// Teacher selects subject + class, enters scores for ALL students
+async function enterSubjectScores(
+  teacherId: string,
+  subjectId: string,
+  classId: string,
+  termId: string,
+  scores: Array<{ studentId: string; ca1: number; ca2: number; ca3: number; exam: number }>
+) {
+  // 1. Verify teacher is assigned to this subject/class
+  const assignment = await db.subjectAssignment.findFirst({
+    where: {
+      teacherId,
+      subjectId,
+      classes: { has: classId }
+    }
+  });
+  
+  if (!assignment) {
+    throw new Error('Teacher not assigned to this subject/class');
+  }
+  
+  // 2. Bulk upsert scores
+  const result = await db.$transaction(
+    scores.map(s =>
+      db.subjectScore.upsert({
+        where: {
+          studentId_termId_subjectId: {
+            studentId: s.studentId,
+            termId,
+            subjectId
+          }
+        },
+        create: {
+          studentId: s.studentId,
+          termId,
+          subjectId,
+          ca1: s.ca1,
+          ca2: s.ca2,
+          ca3: s.ca3,
+          exam: s.exam,
+          total: s.ca1 + s.ca2 + s.ca3 + s.exam,
+          grade: calculateGrade(s.ca1 + s.ca2 + s.ca3 + s.exam),
+          status: 'DRAFT',
+          enteredById: teacherId
+        },
+        update: {
+          ca1: s.ca1,
+          ca2: s.ca2,
+          ca3: s.ca3,
+          exam: s.exam,
+          total: s.ca1 + s.ca2 + s.ca3 + s.exam,
+          grade: calculateGrade(s.ca1 + s.ca2 + s.ca3 + s.exam)
+        }
+      })
+    )
+  );
+  
+  return result;
+}
+
+// ❌ WRONG: Student-Centric Entry
+// Do NOT build interfaces where teacher selects student and enters all subjects
+async function enterStudentScores_WRONG(
+  teacherId: string,
+  studentId: string,
+  scores: Array<{ subjectId: string; ca1: number; ca2: number; ca3: number; exam: number }>
+) {
+  // This is WRONG - teachers can only enter scores for subjects they teach
+  // They cannot enter scores for all subjects for a student
+  throw new Error('Student-centric entry is not supported');
+}
+```
+
+### Data Model for Subject-Centric Entry
+
+```prisma
+// Primary entry point - SubjectScore
+model SubjectScore {
+  id          String   @id @default(uuid())
+  studentId   String
+  student     Student  @relation(...)
+  termId      String
+  term        Term     @relation(...)
+  subjectId   String
+  subject     Subject  @relation(...)
+  
+  // Scores
+  ca1         Int      @default(0)  // Max 20
+  ca2         Int      @default(0)  // Max 20
+  ca3         Int      @default(0)  // Max 20
+  exam        Int      @default(0)  // Max 40
+  total       Int      // Calculated: ca1 + ca2 + ca3 + exam
+  grade       String   // Calculated from total
+  
+  // Status (per subject)
+  status      SubjectScoreStatus @default(DRAFT)
+  enteredById String
+  enteredBy   User     @relation(...)
+  approvedById String?
+  approvedAt  DateTime?
+  rejectedById String?
+  rejectedAt  DateTime?
+  rejectionReason String?
+  
+  @@unique([studentId, termId, subjectId])
+}
+
+// Aggregated result - TermResult
+model TermResult {
+  id          String   @id @default(uuid())
+  studentId   String
+  student     Student  @relation(...)
+  termId      String
+  term        Term     @relation(...)
+  
+  // Aggregated scores (calculated from SubjectScore)
+  totalScore  Int
+  averageScore Float
+  position    Int?
+  totalStudents Int?
+  
+  // Status (aggregated)
+  status      TermResultStatus @default(INCOMPLETE)
+  
+  // Psychomotor & Affective (entered by Form Teacher)
+  psychomotor Json?
+  affectiveDomain Json?
+  teacherComment String?
+  headTeacherComment String?
+  
+  @@unique([studentId, termId])
+}
+
+enum SubjectScoreStatus {
+  DRAFT      // Teacher is entering
+  SUBMITTED  // Submitted for approval
+  APPROVED   // Admin approved
+  REJECTED   // Admin rejected
+}
+
+enum TermResultStatus {
+  INCOMPLETE // Not all subjects submitted
+  COMPLETE   // All subjects approved
+  PUBLISHED  // Visible to parents
+}
+```
+
 ---
 
 ## Role-Based Access Control (RBAC)

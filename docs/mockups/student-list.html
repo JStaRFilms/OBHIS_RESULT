@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management - OBHIS-RMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f4f7ed', 100: '#e6edd8', 200: '#cbdcb0', 300: '#a8c57e', 400: '#84aa53', 500: '#648e35', 600: '#4e7029', 700: '#3e5924', 800: '#334821', 900: '#2b3c1f' },
+                        neutral: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' },
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Lora', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-neutral-50 h-screen flex flex-col">
+
+    <!-- Admin Header (Simplified for Mockup) -->
+    <header class="bg-white border-b border-neutral-200 h-16 flex items-center justify-between px-6 shadow-sm z-20">
+        <div class="flex items-center gap-4">
+            <span class="text-xl font-serif font-bold text-primary-900">OBHIS RMS</span>
+            <span class="h-6 w-px bg-neutral-200"></span>
+            <nav class="flex space-x-4">
+                <a href="admin-dashboard.html"
+                    class="text-sm font-medium text-neutral-500 hover:text-primary-600">Dashboard</a>
+                <a href="#" class="text-sm font-medium text-primary-600">Students</a>
+                <a href="#" class="text-sm font-medium text-neutral-500 hover:text-primary-600">Classes</a>
+                <a href="#" class="text-sm font-medium text-neutral-500 hover:text-primary-600">Results</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-3">
+            <div
+                class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs">
+                AD</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-auto p-6 md:p-8">
+
+        <div class="max-w-7xl mx-auto">
+            <!-- Page Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-neutral-900">Student Directory</h1>
+                    <p class="text-neutral-500 text-sm mt-1">Manage enrollments, profiles, and class assignments.</p>
+                </div>
+                <div class="flex gap-3">
+                    <button
+                        class="px-4 py-2 bg-white border border-neutral-300 text-neutral-700 font-medium rounded-md text-sm hover:bg-neutral-50 shadow-sm">
+                        Export CSV
+                    </button>
+                    <a href="student-registration.html"
+                        class="px-4 py-2 bg-primary-600 text-white font-medium rounded-md text-sm hover:bg-primary-700 shadow-sm flex items-center">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4">
+                            </path>
+                        </svg>
+                        Register Student
+                    </a>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-white p-4 rounded-lg border border-neutral-200 mb-6 shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="md:col-span-2">
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <svg class="h-5 w-5 text-neutral-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </span>
+                            <input type="text"
+                                class="w-full pl-10 pr-3 py-2 border border-neutral-300 rounded-md text-sm focus:ring-primary-500 focus:border-primary-500"
+                                placeholder="Search by name, reg number...">
+                        </div>
+                    </div>
+                    <div>
+                        <select
+                            class="w-full pl-3 pr-10 py-2 border border-neutral-300 rounded-md text-sm focus:ring-primary-500 focus:border-primary-500 bg-white">
+                            <option value="">All Classes</option>
+                            <option value="JSS 1 Gold">JSS 1 Gold</option>
+                            <option value="JSS 1 Silver">JSS 1 Silver</option>
+                            <option value="SSS 2 Science">SSS 2 Science</option>
+                        </select>
+                    </div>
+                    <div>
+                        <select
+                            class="w-full pl-3 pr-10 py-2 border border-neutral-300 rounded-md text-sm focus:ring-primary-500 focus:border-primary-500 bg-white">
+                            <option value="">Status: Active</option>
+                            <option value="inactive">Status: Inactive</option>
+                            <option value="graduated">Status: Graduated</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="bg-white rounded-lg border border-neutral-200 shadow-sm overflow-hidden">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-neutral-50 text-neutral-500 border-b border-neutral-200">
+                        <tr>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs">Student Info</th>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs">Reg Number</th>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs">Class</th>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs">Parent/Guardian</th>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs">Status</th>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-neutral-200">
+                        <tr class="hover:bg-neutral-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <div
+                                            class="h-10 w-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold border border-primary-200">
+                                            AO
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-neutral-900">Agueya Olivia Kamsiyochukwu</div>
+                                        <div class="text-neutral-500 text-xs">Female • 11 Years</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-neutral-600 font-mono text-xs">OBHIS/21/210</td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-neutral-100 text-neutral-700 rounded text-xs font-semibold border border-neutral-200">JSS
+                                    1 Gold</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-neutral-900">Dr. Agueya P.</div>
+                                <div class="text-neutral-500 text-xs">0803 555 1234</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium border border-green-100">Active</span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <a href="#"
+                                    class="text-primary-600 hover:text-primary-900 font-medium text-sm mr-3">View</a>
+                                <button class="text-neutral-400 hover:text-red-600 transition-colors">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-neutral-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <div
+                                            class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold border border-blue-200">
+                                            YM
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-neutral-900">Yunusa Muhammed Awal</div>
+                                        <div class="text-neutral-500 text-xs">Male • 12 Years</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 text-neutral-600 font-mono text-xs">OBHIS/21/211</td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-neutral-100 text-neutral-700 rounded text-xs font-semibold border border-neutral-200">JSS
+                                    1 Gold</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="text-neutral-900">Mr. Yunusa A.</div>
+                                <div class="text-neutral-500 text-xs">0809 111 2222</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium border border-green-100">Active</span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <a href="#"
+                                    class="text-primary-600 hover:text-primary-900 font-medium text-sm mr-3">View</a>
+                                <button class="text-neutral-400 hover:text-red-600 transition-colors">
+                                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- More rows... -->
+
+                    </tbody>
+                </table>
+                <div class="bg-gray-50 px-6 py-4 border-t border-neutral-200 flex items-center justify-between">
+                    <span class="text-sm text-neutral-500">Showing <span class="font-medium">1</span> to <span
+                            class="font-medium">20</span> of <span class="font-medium">248</span> results</span>
+                    <div class="flex gap-2">
+                        <button
+                            class="px-3 py-1 bg-white border border-neutral-300 rounded text-sm text-neutral-500 disabled:opacity-50"
+                            disabled>Previous</button>
+                        <button
+                            class="px-3 py-1 bg-white border border-neutral-300 rounded text-sm text-neutral-700 hover:bg-neutral-50">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - OBHIS-RMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f4f7ed', 100: '#e6edd8', 200: '#cbdcb0', 300: '#a8c57e', 400: '#84aa53', 500: '#648e35', 600: '#4e7029', 700: '#3e5924', 800: '#334821', 900: '#2b3c1f' },
+                        neutral: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' },
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Lora', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-neutral-50 h-screen flex flex-col">
+
+    <!-- Admin Header -->
+    <header
+        class="bg-white border-b border-neutral-200 h-16 flex items-center justify-between px-6 shadow-sm z-20 flex-shrink-0">
+        <div class="flex items-center gap-4">
+            <a href="student-list.html" class="p-2 rounded-full hover:bg-neutral-100 text-neutral-500">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+            </a>
+            <span class="text-xl font-serif font-bold text-neutral-900">Student Profile</span>
+        </div>
+        <div class="flex gap-3">
+            <button
+                class="px-4 py-2 bg-white border border-neutral-300 text-neutral-700 font-medium rounded-md text-sm hover:bg-neutral-50">Edit
+                Profile</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-auto p-6 md:p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <!-- Left Column: Bio & Key Info -->
+            <div class="space-y-6">
+                <!-- Bio Card -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6 text-center">
+                    <div
+                        class="w-24 h-24 mx-auto bg-primary-100 rounded-full flex items-center justify-center text-primary-700 text-2xl font-bold border-4 border-white shadow-sm mb-4">
+                        YM
+                    </div>
+                    <h1 class="text-xl font-bold text-neutral-900">Yunusa Muhammed Awal</h1>
+                    <p class="text-neutral-500 text-sm">JSS 1 Gold • OBHIS/21/211</p>
+
+                    <div class="mt-6 flex justify-center gap-2">
+                        <span
+                            class="px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium border border-green-100">Status:
+                            Active</span>
+                        <span
+                            class="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-medium border border-purple-100">House:
+                            Purple</span>
+                    </div>
+                </div>
+
+                <!-- Guardian Info -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <h3 class="text-sm font-bold text-neutral-900 uppercase tracking-wide mb-4">Guardian Details</h3>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <span class="block text-neutral-500 text-xs">Name</span>
+                            <span class="font-medium text-neutral-900">Mr. Yunusa A.</span>
+                        </div>
+                        <div>
+                            <span class="block text-neutral-500 text-xs">Relationship</span>
+                            <span class="font-medium text-neutral-900">Father</span>
+                        </div>
+                        <div>
+                            <span class="block text-neutral-500 text-xs">Phone</span>
+                            <a href="#" class="text-primary-600 hover:underline">0809 111 2222</a>
+                        </div>
+                        <div>
+                            <span class="block text-neutral-500 text-xs">Email</span>
+                            <a href="#" class="text-primary-600 hover:underline">parent@email.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Academic History -->
+            <div class="md:col-span-2 space-y-6">
+
+                <!-- Performance Overview -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-bold text-neutral-900">Academic Overview</h2>
+                        <select class="text-sm border-neutral-300 rounded-md shadow-sm">
+                            <option>2025/2026 Session</option>
+                            <option>2024/2025 Session</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="p-4 bg-primary-50 rounded-lg border border-primary-100">
+                            <p class="text-xs text-primary-600 font-medium mb-1">Current Term Average</p>
+                            <p class="text-2xl font-bold text-primary-900">82.33%</p>
+                        </div>
+                        <div class="p-4 bg-neutral-50 rounded-lg border border-neutral-100">
+                            <p class="text-xs text-neutral-500 font-medium mb-1">Class Position</p>
+                            <p class="text-2xl font-bold text-neutral-900">8th <span
+                                    class="text-sm font-normal text-neutral-400">/ 24</span></p>
+                        </div>
+                        <div class="p-4 bg-neutral-50 rounded-lg border border-neutral-100">
+                            <p class="text-xs text-neutral-500 font-medium mb-1">Attendance</p>
+                            <p class="text-2xl font-bold text-neutral-900">96%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Term Results -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200">
+                    <div class="px-6 py-4 border-b border-neutral-200 flex items-center justify-between">
+                        <h3 class="font-bold text-neutral-900">Term Results</h3>
+                    </div>
+                    <div>
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-neutral-50 text-neutral-500">
+                                <tr>
+                                    <th class="px-6 py-3 font-medium text-xs">Term</th>
+                                    <th class="px-6 py-3 font-medium text-xs">Total Score</th>
+                                    <th class="px-6 py-3 font-medium text-xs">Average</th>
+                                    <th class="px-6 py-3 font-medium text-xs">Position</th>
+                                    <th class="px-6 py-3 font-medium text-xs text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-neutral-200">
+                                <tr>
+                                    <td class="px-6 py-4 font-medium text-neutral-900">Second Term</td>
+                                    <td class="px-6 py-4 text-neutral-600">741</td>
+                                    <td class="px-6 py-4 text-neutral-600">82.33</td>
+                                    <td class="px-6 py-4 text-neutral-600">8th</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-primary-600 hover:text-primary-800 font-medium text-xs">View
+                                            Report</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 font-medium text-neutral-900">First Term</td>
+                                    <td class="px-6 py-4 text-neutral-600">712</td>
+                                    <td class="px-6 py-4 text-neutral-600">79.11</td>
+                                    <td class="px-6 py-4 text-neutral-600">12th</td>
+                                    <td class="px-6 py-4 text-right">
+                                        <button class="text-primary-600 hover:text-primary-800 font-medium text-xs">View
+                                            Report</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

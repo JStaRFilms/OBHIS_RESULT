@@ -65,23 +65,40 @@
 
 ### Module 4: Result Entry (CORE)
 
+> **CRITICAL: Subject-Centric Entry Model**
+> 
+> The result entry system follows a **Subject-Centric** approach, not a Student-Centric approach:
+> - Teachers select their **assigned subject** and **class**, then enter scores for **all students** in that subject
+> - Teachers can ONLY enter scores for subjects they are assigned to teach (see FR-015)
+> - Do NOT build interfaces where a teacher selects a student and enters all subjects - teachers typically teach 1-2 subjects only
+> 
+> See [`docs/design/Result_Management_Logic.md`](design/Result_Management_Logic.md) for detailed workflow.
+
 | FR ID | Description | User Story | Status |
 | :--- | :--- | :--- | :--- |
-| FR-017 | Score Entry Form | As a teacher, I want to input CA1, CA2, CA3, and Exam scores for each student per subject, so that assessment data is captured digitally. | MUS |
+| FR-017 | Score Entry Form (Subject-Centric) | As a teacher, I want to input CA1, CA2, CA3, and Exam scores for all students in my assigned subject and class, so that assessment data is captured efficiently. | MUS |
 | FR-018 | Auto-Calculation of Totals & Grades | As a teacher, I want totals and grades to be auto-calculated as I enter scores, so that I don't need manual calculations. | MUS |
 | FR-019 | Psychomotor Skills Assessment | As a teacher, I want to rate psychomotor skills (Handwriting, Creative Activities, Physical Activity, Music) on an A-E scale, so that these are included in the report. | MUS |
 | FR-020 | Affective Domain Assessment | As a teacher, I want to rate affective traits (Punctuality, Attentiveness, etc.) on a 1-5 scale, so that character assessment is captured. | MUS |
 | FR-021 | Teacher Comments | As a teacher, I want to add comments to student results, so that qualitative feedback accompanies the scores. | MUS |
-| FR-022 | Draft/Submit Workflow | As a teacher, I want to save results as drafts before submitting, so that I can enter data progressively. | MUS |
+| FR-022 | Draft/Submit Workflow (Subject-Based) | As a teacher, I want to save my subject scores as drafts before submitting, so that I can enter data progressively over multiple sessions. | MUS |
 | FR-023 | Mid-Term Report Entry | As a teacher, I want to enter mid-term results (CA1 + CA2 only), so that mid-term reports can be generated separately. | Future |
 
 ### Module 5: Result Approval & Publishing
 
+> **Subject-Based Approval Workflow**
+> 
+> Approval happens at the **Subject/Class** level, not per student:
+> - Admin reviews all student scores for a submitted subject/class
+> - Approval applies to the entire subject submission (all students)
+> - When all subjects for a student are approved, their TermResult becomes COMPLETE
+> - Publishing makes results visible to parents
+
 | FR ID | Description | User Story | Status |
 | :--- | :--- | :--- | :--- |
-| FR-024 | Admin Approval Queue | As an admin, I want to see a queue of submitted results awaiting approval, so that I can review and approve them systematically. | MUS |
-| FR-025 | Result Review Interface | As an admin, I want to review result details before approval, so that I can ensure accuracy and completeness. | MUS |
-| FR-026 | Approve/Reject Results | As an admin, I want to approve or reject result submissions, so that only verified results are published to parents. | MUS |
+| FR-024 | Admin Approval Queue (Subject-Based) | As an admin, I want to see a queue of submitted subject scores awaiting approval, grouped by class, so that I can review and approve them systematically. | MUS |
+| FR-025 | Result Review Interface (Subject-Based) | As an admin, I want to review all student scores for a submitted subject before approval, so that I can ensure accuracy and completeness. | MUS |
+| FR-026 | Approve/Reject Results | As an admin, I want to approve or reject subject submissions, so that only verified results are published to parents. | MUS |
 | FR-027 | Position Calculation | As an admin, I want the system to calculate class positions automatically, so that rankings are accurate and consistent. | MUS |
 | FR-028 | Publish Results | As an admin, I want to publish approved results, so that parents and students can view them. | MUS |
 | FR-029 | Result Modification Post-Publish | As an admin, I want to unpublish and modify results if errors are discovered, so that corrections can be made with an audit trail. | Future |
@@ -92,6 +109,7 @@
 | :--- | :--- | :--- | :--- |
 | FR-030 | PDF Report Card Generation | As a user, I want to generate PDF report cards that match the existing Excel format, so that printed reports look familiar. | MUS |
 | FR-031 | Report Card Preview | As a user, I want to preview the report card before downloading, so that I can verify the content. | MUS |
+| FR-049 | Broadsheet / Master Sheet | As an admin, I want to view a master sheet showing all students in a class with all subject scores, so that I can determine class positions and analyze performance. | MUS |
 | FR-032 | Batch Report Generation | As an admin, I want to generate report cards for all students in a class at once, so that I don't need to do them individually. | Future |
 | FR-033 | Head Teacher Comments | As an admin, I want to add head teacher comments to results, so that the principal's feedback is included in reports. | MUS |
 

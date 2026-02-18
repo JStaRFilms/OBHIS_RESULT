@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Card - OBHIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .school-name {
+            font-family: 'Lora', serif;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+
+        th,
+        td {
+            border: 1px solid #000;
+            padding: 4px;
+        }
+
+        .no-border-table td {
+            border: none;
+            padding: 2px 8px;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 p-8 flex justify-center">
+
+    <!-- A4 Container -->
+    <div class="bg-white w-[210mm] min-h-[297mm] p-8 shadow-lg relative">
+
+        <!-- Header -->
+        <div class="flex items-start justify-between mb-4">
+            <!-- Logo -->
+            <div class="w-24 h-24 bg-green-100 flex items-center justify-center border border-green-600 rounded-full">
+                <!-- Placeholder for Logo -->
+                <span class="text-green-800 font-bold text-xs text-center">OBHIS<br>LOGO</span>
+            </div>
+
+            <!-- School Info -->
+            <div class="text-center flex-1 px-4">
+                <h1 class="school-name text-2xl font-bold text-green-700 uppercase leading-tight mb-1">
+                    Olive Blessed Hands<br>International School
+                </h1>
+                <p class="text-xs font-bold uppercase">Plot 1 Policia Street Federal Housing Estate M</p>
+                <p class="text-xs">Email: obhschool@gmail.com Tel: +234 903 476 6352</p>
+            </div>
+
+            <!-- Student Photo -->
+            <div class="w-24 h-24 bg-gray-200 border border-gray-400">
+                <img src="https://via.placeholder.com/150" alt="Student" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <!-- Student Details -->
+        <div class="grid grid-cols-2 gap-x-8 mb-4 text-xs">
+            <table class="w-full border-none">
+                <tr>
+                    <td class="font-bold border w-32 bg-gray-50">Name</td>
+                    <td class="border font-medium uppercase">Yunusa Muhammed Awal</td>
+                </tr>
+                <tr>
+                    <td class="font-bold border bg-gray-50">Reg. No.</td>
+                    <td class="border">OBHIS/21/210</td>
+                </tr>
+                <tr>
+                    <td class="font-bold border bg-gray-50">Class</td>
+                    <td class="border uppercase">Olive Peak</td>
+                </tr>
+                <tr>
+                    <td class="font-bold border bg-gray-50">Session</td>
+                    <td class="border">2022/2023</td>
+                </tr>
+                <tr>
+                    <td class="font-bold border bg-gray-50">Term</td>
+                    <td class="border uppercase">First</td>
+                </tr>
+            </table>
+
+            <table class="w-full border-none">
+                <tr>
+                    <td class="font-bold border w-32 bg-gray-50">House</td>
+                    <td class="border">Purple</td>
+                </tr>
+                <tr>
+                    <td class="font-bold border bg-gray-50">Next Term Begins</td>
+                    <td class="border">9th January, 2023</td>
+                </tr>
+                <tr>
+                    <td class="font-bold border bg-gray-50">Average</td>
+                    <td class="border font-bold">82.33</td>
+                </tr>
+                <tr>
+                    <td class="font-bold border bg-gray-50">Total</td>
+                    <td class="border font-bold">741</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Examination Details -->
+        <div class="mb-4">
+            <h3 class="font-bold text-sm uppercase mb-1 border-b-2 border-black inline-block">Examination Details</h3>
+            <table class="w-full text-center">
+                <thead>
+                    <tr class="bg-gray-50">
+                        <th class="text-left w-1/3">Subject</th>
+                        <th>CA1 (20%)</th>
+                        <th>CA2 (20%)</th>
+                        <th>CA3 (20%)</th>
+                        <th>EXAM (40%)</th>
+                        <th>TOTAL (100)</th>
+                        <th>GRADE</th>
+                        <th class="text-left w-32">Remark</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-left">Basic Science & Technology</td>
+                        <td>15</td>
+                        <td>15</td>
+                        <td>12</td>
+                        <td>34</td>
+                        <td class="font-bold">76</td>
+                        <td class="font-bold">B</td>
+                        <td class="text-left text-[10px]">V.GOOD</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">Civic Education</td>
+                        <td>18</td>
+                        <td>15</td>
+                        <td>17</td>
+                        <td>39</td>
+                        <td class="font-bold">89</td>
+                        <td class="font-bold">A</td>
+                        <td class="text-left text-[10px]">EXCELLENT</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">Cultural And Creative Art</td>
+                        <td>15</td>
+                        <td>13</td>
+                        <td>15</td>
+                        <td>37</td>
+                        <td class="font-bold">80</td>
+                        <td class="font-bold">A</td>
+                        <td class="text-left text-[10px]">EXCELLENT</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">English Language</td>
+                        <td>16</td>
+                        <td>18</td>
+                        <td>15</td>
+                        <td>31</td>
+                        <td class="font-bold">80</td>
+                        <td class="font-bold">A</td>
+                        <td class="text-left text-[10px]">EXCELLENT</td>
+                    </tr>
+                    <tr>
+                        <td class="text-left">Mathematics</td>
+                        <td>15</td>
+                        <td>12</td>
+                        <td>12</td>
+                        <td>34</td>
+                        <td class="font-bold">73</td>
+                        <td class="font-bold">B</td>
+                        <td class="text-left text-[10px]">V.GOOD</td>
+                    </tr>
+                    <!-- More subjects... -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Psychomotor & Affective, Grade Details -->
+        <div class="grid grid-cols-2 gap-8 mb-6">
+
+            <!-- Left Column: Psychomotor & Grading -->
+            <div>
+                <!-- Psychomotor -->
+                <div class="mb-4">
+                    <table class="w-full">
+                        <tr class="bg-gray-50">
+                            <th class="text-left">PSYCHOMOTOR SKILL</th>
+                            <th class="w-16">Rating</th>
+                        </tr>
+                        <tr>
+                            <td>Creative Activities</td>
+                            <td class="text-center">4</td>
+                        </tr>
+                        <tr>
+                            <td>Handling Tools</td>
+                            <td class="text-center">5</td>
+                        </tr>
+                        <tr>
+                            <td>Hand Writing</td>
+                            <td class="text-center">4</td>
+                        </tr>
+                        <tr>
+                            <td>Physical Activity</td>
+                            <td class="text-center">5</td>
+                        </tr>
+                        <tr>
+                            <td>Music</td>
+                            <td class="text-center">4</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Grading Scale -->
+                <div class="mb-4">
+                    <table class="w-full text-[10px]">
+                        <tr class="bg-gray-50">
+                            <th class="text-left" colspan="2">GRADE DETAILS</th>
+                        </tr>
+                        <tr>
+                            <td class="w-20 font-bold">80% - 100%</td>
+                            <td>A Excellent</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">70% - 79%</td>
+                            <td>B Very Good</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">60% - 69%</td>
+                            <td>C Good</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">50% - 59%</td>
+                            <td>D Average</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">0% - 49%</td>
+                            <td>F Fail</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Attendance -->
+                <div>
+                    <table class="w-full">
+                        <tr class="bg-gray-50">
+                            <th class="text-left" colspan="2">Attendance</th>
+                        </tr>
+                        <tr>
+                            <td>No. of times opened</td>
+                            <td class="text-center w-16">132</td>
+                        </tr>
+                        <tr>
+                            <td>No. of time present</td>
+                            <td class="text-center">128</td>
+                        </tr>
+                        <tr>
+                            <td>No. of time absent</td>
+                            <td class="text-center">4</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right Column: Affective -->
+            <div>
+                <table class="w-full text-center">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="text-left">AFFECTIVE DOMAIN</th>
+                            <th class="w-6">A</th>
+                            <th class="w-6">B</th>
+                            <th class="w-6">C</th>
+                            <th class="w-6">D</th>
+                            <th class="w-6">E</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-left">Punctuality</td>
+                            <td></td>
+                            <td>•</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Neatness</td>
+                            <td>•</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Politeness</td>
+                            <td>•</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Honesty</td>
+                            <td>•</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Teamwork</td>
+                            <td></td>
+                            <td>•</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Leadership</td>
+                            <td></td>
+                            <td>•</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Attitude To School Work</td>
+                            <td>•</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td class="text-left">Obedience</td>
+                            <td>•</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="text-[10px] mt-1 text-gray-500 italic">* Rating Key: A=5 (Excellent), E=1 (Poor)</p>
+            </div>
+        </div>
+
+        <!-- Footer Comments -->
+        <div class="border-2 border-black p-2 bg-white text-xs">
+            <div class="mb-2 pb-2 border-b border-gray-300">
+                <span class="font-bold mr-2">Class Teacher:</span> <span class="uppercase">Miss Chinelo</span>
+            </div>
+            <div class="mb-2 pb-2 border-b border-gray-300">
+                <span class="font-bold mr-2">Class Teacher's Comment:</span> <span class="italic">He has a fighting
+                    spirit to succeed.</span>
+            </div>
+            <div>
+                <span class="font-bold mr-2">Head Teacher's Comment:</span> <span class="italic">Excellent, keep it
+                    up!</span>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center text-[10px] text-gray-400">
+            Generated by OBHIS-RMS • 2026-06-21
+        </div>
+
+    </div>
+
+</body>
+
+</html>

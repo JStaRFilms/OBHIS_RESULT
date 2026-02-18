@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Setup - OBHIS-RMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f4f7ed', 100: '#e6edd8', 200: '#cbdcb0', 300: '#a8c57e', 400: '#84aa53', 500: '#648e35', 600: '#4e7029', 700: '#3e5924', 800: '#334821', 900: '#2b3c1f' },
+                        neutral: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' },
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Lora', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-neutral-50 h-screen flex flex-col">
+
+    <!-- Admin Header -->
+    <header class="bg-white border-b border-neutral-200 h-16 flex items-center justify-between px-6 shadow-sm z-20">
+        <div class="flex items-center gap-4">
+            <span class="text-xl font-serif font-bold text-primary-900">OBHIS RMS</span>
+            <span class="h-6 w-px bg-neutral-200"></span>
+            <nav class="flex space-x-4">
+                <a href="admin-dashboard.html"
+                    class="text-sm font-medium text-neutral-500 hover:text-primary-600">Dashboard</a>
+                <a href="student-list.html"
+                    class="text-sm font-medium text-neutral-500 hover:text-primary-600">Students</a>
+                <a href="staff-management.html"
+                    class="text-sm font-medium text-neutral-500 hover:text-primary-600">Staff</a>
+                <a href="#" class="text-sm font-medium text-primary-600">Academic Setup</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-3">
+            <div
+                class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs">
+                AD</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-auto p-6 md:p-8">
+
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-2xl font-bold text-neutral-900 mb-8">Academic Configuration</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Session & Term -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <div class="flex justify-between items-center mb-4 pb-2 border-b border-neutral-100">
+                        <h2 class="text-lg font-bold text-neutral-900">Current Session</h2>
+                        <button class="text-primary-600 text-sm font-medium hover:underline">Edit</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="block text-xs uppercase text-neutral-500 font-bold tracking-wider mb-1">Active
+                                Session</span>
+                            <div class="font-bold text-2xl text-primary-700">2025/2026</div>
+                        </div>
+                        <div>
+                            <span class="block text-xs uppercase text-neutral-500 font-bold tracking-wider mb-1">Active
+                                Term</span>
+                            <div class="font-bold text-xl text-neutral-900">Second Term</div>
+                        </div>
+                        <div class="pt-4 border-t border-neutral-100">
+                            <span class="block text-xs text-neutral-500 mb-2">Next Term Begins:</span>
+                            <input type="date" class="w-full px-3 py-2 border border-neutral-300 rounded-md text-sm"
+                                value="2026-05-04">
+                        </div>
+                        <button
+                            class="w-full mt-2 px-4 py-2 bg-neutral-100 text-neutral-700 font-medium rounded-md text-sm hover:bg-neutral-200 border border-neutral-200">
+                            Start New Term
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Classes -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <div class="flex justify-between items-center mb-4 pb-2 border-b border-neutral-100">
+                        <h2 class="text-lg font-bold text-neutral-900">Classes</h2>
+                        <button class="text-primary-600 text-sm font-medium hover:underline">+ Add Class</button>
+                    </div>
+                    <div class="space-y-2 max-h-64 overflow-y-auto">
+                        <div
+                            class="flex items-center justify-between p-2 hover:bg-neutral-50 rounded border border-transparent hover:border-neutral-100">
+                            <span class="text-sm font-medium text-neutral-900">JSS 1 Gold</span>
+                            <span class="text-xs text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-full">24
+                                Students</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-2 hover:bg-neutral-50 rounded border border-transparent hover:border-neutral-100">
+                            <span class="text-sm font-medium text-neutral-900">JSS 1 Silver</span>
+                            <span class="text-xs text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-full">22
+                                Students</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-2 hover:bg-neutral-50 rounded border border-transparent hover:border-neutral-100">
+                            <span class="text-sm font-medium text-neutral-900">JSS 2 Gold</span>
+                            <span class="text-xs text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-full">20
+                                Students</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-2 hover:bg-neutral-50 rounded border border-transparent hover:border-neutral-100">
+                            <span class="text-sm font-medium text-neutral-900">SSS 1 Science</span>
+                            <span class="text-xs text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-full">18
+                                Students</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-2 hover:bg-neutral-50 rounded border border-transparent hover:border-neutral-100">
+                            <span class="text-sm font-medium text-neutral-900">SSS 1 Art</span>
+                            <span class="text-xs text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded-full">15
+                                Students</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grading Scheme -->
+                <div class="bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                    <div class="flex justify-between items-center mb-4 pb-2 border-b border-neutral-100">
+                        <h2 class="text-lg font-bold text-neutral-900">Grading Scheme</h2>
+                        <button class="text-primary-600 text-sm font-medium hover:underline">Edit</button>
+                    </div>
+                    <table class="w-full text-xs text-left">
+                        <thead>
+                            <tr class="text-neutral-500 border-b border-neutral-100">
+                                <th class="py-2">Range</th>
+                                <th class="py-2">Grade</th>
+                                <th class="py-2">Remark</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neutral-50">
+                            <tr>
+                                <td class="py-2">80 - 100</td>
+                                <td class="font-bold text-green-700">A</td>
+                                <td>Excellent</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2">70 - 79</td>
+                                <td class="font-bold text-primary-700">B</td>
+                                <td>Very Good</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2">60 - 69</td>
+                                <td class="font-bold text-primary-600">C</td>
+                                <td>Good</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2">50 - 59</td>
+                                <td class="font-bold text-yellow-600">D</td>
+                                <td>Average</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2">0 - 49</td>
+                                <td class="font-bold text-red-600">F</td>
+                                <td>Fail</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="mt-4 pt-4 border-t border-neutral-100">
+                        <h4 class="text-xs font-bold text-neutral-900 mb-2">Assessment Weights</h4>
+                        <div class="flex gap-2 text-xs text-neutral-600">
+                            <span class="bg-neutral-100 px-2 py-1 rounded">CA: 60%</span>
+                            <span class="bg-neutral-100 px-2 py-1 rounded">Exam: 40%</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Subjects Section -->
+            <div class="mt-8 bg-white rounded-lg shadow-sm border border-neutral-200 p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-lg font-bold text-neutral-900">Subject Management</h2>
+                    <button
+                        class="px-3 py-1.5 bg-primary-600 text-white font-medium rounded-md text-sm hover:bg-primary-700 text-xs">
+                        + Add Subject
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div
+                        class="p-3 border border-neutral-200 rounded-md hover:border-primary-300 transition-colors cursor-pointer group">
+                        <div class="font-bold text-neutral-900 text-sm">Mathematics</div>
+                        <div class="text-xs text-neutral-500 mt-1">General</div>
+                    </div>
+                    <div
+                        class="p-3 border border-neutral-200 rounded-md hover:border-primary-300 transition-colors cursor-pointer group">
+                        <div class="font-bold text-neutral-900 text-sm">English Language</div>
+                        <div class="text-xs text-neutral-500 mt-1">General</div>
+                    </div>
+                    <div
+                        class="p-3 border border-neutral-200 rounded-md hover:border-primary-300 transition-colors cursor-pointer group">
+                        <div class="font-bold text-neutral-900 text-sm">Basic Science</div>
+                        <div class="text-xs text-neutral-500 mt-1">Junior</div>
+                    </div>
+                    <div
+                        class="p-3 border border-neutral-200 rounded-md hover:border-primary-300 transition-colors cursor-pointer group">
+                        <div class="font-bold text-neutral-900 text-sm">Physics</div>
+                        <div class="text-xs text-neutral-500 mt-1">Senior Science</div>
+                    </div>
+                    <div
+                        class="p-3 border border-neutral-200 rounded-md hover:border-primary-300 transition-colors cursor-pointer group">
+                        <div class="font-bold text-neutral-900 text-sm">Chemistry</div>
+                        <div class="text-xs text-neutral-500 mt-1">Senior Science</div>
+                    </div>
+                    <div
+                        class="p-3 border border-neutral-200 rounded-md hover:border-primary-300 transition-colors cursor-pointer group">
+                        <div class="font-bold text-neutral-900 text-sm">Accounting</div>
+                        <div class="text-xs text-neutral-500 mt-1">Senior Commercial</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

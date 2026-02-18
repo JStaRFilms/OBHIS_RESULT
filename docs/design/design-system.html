@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System - Olive Blessed Crest Academy</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter (UI), Lora (Headings) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Heroicons -->
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f4f7ed',
+                            100: '#e6edd8',
+                            200: '#cbdcb0',
+                            300: '#a8c57e',
+                            400: '#84aa53',
+                            500: '#648e35', // Brand Olive
+                            600: '#4e7029',
+                            700: '#3e5924',
+                            800: '#334821',
+                            900: '#2b3c1f',
+                        },
+                        neutral: {
+                            50: '#f9fafb',
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#374151',
+                            800: '#1f2937',
+                            900: '#111827',
+                        },
+                        danger: {
+                            50: '#fef2f2',
+                            500: '#ef4444',
+                            700: '#b91c1c',
+                        },
+                        success: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            700: '#15803d',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Lora', serif; }
+        .component-section { @apply mb-16 border-b border-neutral-200 pb-10; }
+        .label { @apply text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2 block; }
+    </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900 p-8 lg:p-16">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="mb-12">
+            <h1 class="text-4xl font-bold text-primary-900 mb-2">Design System</h1>
+            <p class="text-neutral-500">Olive Blessed Crest Academy • Academic Authority & Utility</p>
+        </header>
+
+        <!-- 1. Branding -->
+        <section class="component-section">
+            <span class="label">01. Identity</span>
+            <h2 class="text-2xl font-bold mb-6">Logo & Brand</h2>
+            
+            <div class="p-8 border border-neutral-200 rounded-lg bg-white inline-block">
+                <!-- Text Lockup -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center text-white font-serif font-bold text-xl">
+                        OB
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-primary-900 leading-tight">Olive Blessed</h3>
+                        <p class="text-xs font-semibold text-primary-600 tracking-widest uppercase">Crest Academy</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Typography -->
+        <section class="component-section">
+            <span class="label">02. Typography</span>
+            <h2 class="text-2xl font-bold mb-6">Type Scale</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <div class="mb-6">
+                        <h1 class="text-5xl font-bold text-neutral-900 mb-2">Heading 1</h1>
+                        <span class="text-neutral-400 text-sm">Lora Bold / 48px</span>
+                    </div>
+                    <div class="mb-6">
+                        <h2 class="text-4xl font-bold text-neutral-900 mb-2">Heading 2</h2>
+                        <span class="text-neutral-400 text-sm">Lora Bold / 36px</span>
+                    </div>
+                    <div class="mb-6">
+                        <h3 class="text-3xl font-bold text-neutral-900 mb-2">Heading 3</h3>
+                        <span class="text-neutral-400 text-sm">Lora Bold / 30px</span>
+                    </div>
+                    <div class="mb-6">
+                        <h4 class="text-2xl font-bold text-neutral-900 mb-2">Heading 4</h4>
+                        <span class="text-neutral-400 text-sm">Lora Bold / 24px</span>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-base text-neutral-600 leading-relaxed max-w-md">
+                            <strong class="text-neutral-900">Body Regular (Inter)</strong> - The quick brown fox jumps over the lazy dog. Used for general content, descriptions, and long-form text. Optimized for readability at small sizes.
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-neutral-600 leading-relaxed max-w-md">
+                            <strong class="text-neutral-900">Body Small</strong> - Used for secondary text, captions, and dense data tables. Essential for the "Utility" aspect of the system.
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-neutral-500 uppercase tracking-wider font-semibold">
+                            Overline / Label
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Colors -->
+        <section class="component-section">
+            <span class="label">03. Color Palette</span>
+            <h2 class="text-2xl font-bold mb-6">Brand Colors</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+                <!-- Primary Ramp -->
+                <div class="space-y-2">
+                    <div class="h-16 bg-primary-50 rounded-md"></div>
+                    <p class="text-xs font-mono text-neutral-500">primary-50</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-16 bg-primary-300 rounded-md"></div>
+                    <p class="text-xs font-mono text-neutral-500">primary-300</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-16 bg-primary-500 rounded-md shadow-sm"></div>
+                    <p class="text-xs font-mono text-neutral-900 font-bold">primary-500 (Brand)</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-16 bg-primary-700 rounded-md"></div>
+                    <p class="text-xs font-mono text-neutral-500">primary-700</p>
+                </div>
+                <div class="space-y-2">
+                    <div class="h-16 bg-primary-900 rounded-md"></div>
+                    <p class="text-xs font-mono text-neutral-500">primary-900</p>
+                </div>
+            </div>
+
+            <h3 class="text-lg font-bold mb-4">Semantic Colors</h3>
+            <div class="flex gap-4">
+                <div class="w-32">
+                    <div class="h-12 bg-success-500 rounded-md mb-2"></div>
+                    <span class="text-xs font-bold block">Success</span>
+                    <span class="text-xs text-neutral-500">#22c55e</span>
+                </div>
+                <div class="w-32">
+                    <div class="h-12 bg-danger-500 rounded-md mb-2"></div>
+                    <span class="text-xs font-bold block">Error</span>
+                    <span class="text-xs text-neutral-500">#ef4444</span>
+                </div>
+                <div class="w-32">
+                    <div class="h-12 bg-neutral-100 border border-neutral-200 rounded-md mb-2"></div>
+                    <span class="text-xs font-bold block">Surface/BG</span>
+                    <span class="text-xs text-neutral-500">#f3f4f6</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. UI Components -->
+        <section class="component-section">
+            <span class="label">04. Components</span>
+            <h2 class="text-2xl font-bold mb-6">Core UI Elements</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Buttons -->
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold text-neutral-900">Buttons</h3>
+                    <button class="w-full px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-md shadow-sm transition-colors text-sm">
+                        Primary Action
+                    </button>
+                    <button class="w-full px-4 py-2 bg-white border border-neutral-300 hover:bg-neutral-50 text-neutral-700 font-medium rounded-md shadow-sm transition-colors text-sm">
+                        Secondary Action
+                    </button>
+                    <button class="w-full px-4 py-2 bg-transparent hover:bg-neutral-100 text-neutral-600 font-medium rounded-md transition-colors text-sm text-left flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Ghost / Text Button
+                    </button>
+                </div>
+
+                <!-- Form Elements -->
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold text-neutral-900">Inputs</h3>
+                    <div>
+                        <label class="block text-xs font-medium text-neutral-700 mb-1">Email Address</label>
+                        <input type="text" class="w-full px-3 py-2 border border-neutral-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="admin@obhis.com">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-neutral-700 mb-1">Class Selection</label>
+                        <select class="w-full px-3 py-2 border border-neutral-300 rounded-md text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            <option>JSS 1 Gold</option>
+                            <option>SSS 2 Science</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Cards/Data -->
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold text-neutral-900">Data Display</h3>
+                    
+                    <!-- Stat Card -->
+                    <div class="p-4 bg-white border border-neutral-200 rounded-lg shadow-sm">
+                        <p class="text-xs font-medium text-neutral-500 mb-1">Total Students</p>
+                        <p class="text-2xl font-bold text-neutral-900">1,248</p>
+                        <div class="mt-2 flex items-center text-xs text-success-700">
+                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                            <span>+4% this term</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Grid (Dense) -->
+            <div class="mt-8">
+                <h3 class="text-sm font-bold text-neutral-900 mb-4">Dense Data Grid (For Utility)</h3>
+                <div class="border border-neutral-200 rounded-lg overflow-hidden">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-neutral-50 border-b border-neutral-200">
+                            <tr>
+                                <th class="px-4 py-2 font-medium text-neutral-600 text-xs uppercase tracking-wider">Reg No</th>
+                                <th class="px-4 py-2 font-medium text-neutral-600 text-xs uppercase tracking-wider">Student Name</th>
+                                <th class="px-4 py-2 font-medium text-neutral-600 text-xs uppercase tracking-wider text-center">CA 1</th>
+                                <th class="px-4 py-2 font-medium text-neutral-600 text-xs uppercase tracking-wider text-center">CA 2</th>
+                                <th class="px-4 py-2 font-medium text-neutral-600 text-xs uppercase tracking-wider text-center">Exam</th>
+                                <th class="px-4 py-2 font-medium text-neutral-600 text-xs uppercase tracking-wider text-center">Total</th>
+                                <th class="px-4 py-2 font-medium text-neutral-600 text-xs uppercase tracking-wider">Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neutral-200 bg-white">
+                            <tr>
+                                <td class="px-4 py-2 font-mono text-xs text-neutral-500">OB/24/001</td>
+                                <td class="px-4 py-2 font-medium text-neutral-900">Adewale, Tolu</td>
+                                <td class="px-4 py-2 text-center text-neutral-600">18</td>
+                                <td class="px-4 py-2 text-center text-neutral-600">15</td>
+                                <td class="px-4 py-2 text-center text-neutral-600">54</td>
+                                <td class="px-4 py-2 text-center font-bold text-neutral-900">87</td>
+                                <td class="px-4 py-2"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-success-50 text-success-700 border border-success-200">A - Distinction</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2 font-mono text-xs text-neutral-500">OB/24/002</td>
+                                <td class="px-4 py-2 font-medium text-neutral-900">Bassey, Effiong</td>
+                                <td class="px-4 py-2 text-center text-neutral-600">12</td>
+                                <td class="px-4 py-2 text-center text-neutral-600">14</td>
+                                <td class="px-4 py-2 text-center text-neutral-600">42</td>
+                                <td class="px-4 py-2 text-center font-bold text-neutral-900">68</td>
+                                <td class="px-4 py-2"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-100 text-neutral-700 border border-neutral-200">B - Credit</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Navigation -->
+        <section class="component-section border-b-0">
+            <span class="label">05. Navigation Layout</span>
+            <h2 class="text-2xl font-bold mb-6">Sidebar & Shell</h2>
+            
+            <div class="flex h-64 border border-neutral-200 rounded-lg overflow-hidden bg-neutral-50">
+                <!-- Sidebar -->
+                <div class="w-64 bg-primary-900 flex flex-col">
+                    <div class="h-16 flex items-center px-6 border-b border-primary-800">
+                        <span class="text-white font-serif font-bold text-lg">OBHIS Manager</span>
+                    </div>
+                    <div class="flex-1 py-6 px-3 space-y-1">
+                        <a href="#" class="flex items-center px-3 py-2 text-primary-100 bg-primary-800 rounded-md text-sm font-medium">
+                            <svg class="w-5 h-5 mr-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                            Dashboard
+                        </a>
+                        <a href="#" class="flex items-center px-3 py-2 text-primary-300 hover:bg-primary-800 hover:text-white rounded-md text-sm font-medium transition-colors">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            Students
+                        </a>
+                        <a href="#" class="flex items-center px-3 py-2 text-primary-300 hover:bg-primary-800 hover:text-white rounded-md text-sm font-medium transition-colors">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                            Results
+                        </a>
+                    </div>
+                </div>
+                <!-- Content Area -->
+                <div class="flex-1 flex flex-col">
+                    <div class="h-16 bg-white border-b border-neutral-200 flex items-center justify-between px-6">
+                        <span class="text-sm font-medium text-neutral-500">Academic Session: 2025/2026</span>
+                        <div class="w-8 h-8 rounded-full bg-primary-100 border border-primary-200 flex items-center justify-center text-primary-700 font-bold text-xs">
+                            AD
+                        </div>
+                    </div>
+                    <div class="flex-1 p-6 relative">
+                        <div class="absolute inset-4 border-2 border-dashed border-neutral-300 rounded-lg flex items-center justify-center">
+                            <span class="text-neutral-400 text-sm">Page Content Area</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>

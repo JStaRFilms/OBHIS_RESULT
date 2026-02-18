@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management - OBHIS-RMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/index.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: { 50: '#f4f7ed', 100: '#e6edd8', 200: '#cbdcb0', 300: '#a8c57e', 400: '#84aa53', 500: '#648e35', 600: '#4e7029', 700: '#3e5924', 800: '#334821', 900: '#2b3c1f' },
+                        neutral: { 50: '#f9fafb', 100: '#f3f4f6', 200: '#e5e7eb', 300: '#d1d5db', 400: '#9ca3af', 500: '#6b7280', 600: '#4b5563', 700: '#374151', 800: '#1f2937', 900: '#111827' },
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Lora', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-neutral-50 h-screen flex flex-col">
+
+    <!-- Admin Header -->
+    <header class="bg-white border-b border-neutral-200 h-16 flex items-center justify-between px-6 shadow-sm z-20">
+        <div class="flex items-center gap-4">
+            <span class="text-xl font-serif font-bold text-primary-900">OBHIS RMS</span>
+            <span class="h-6 w-px bg-neutral-200"></span>
+            <nav class="flex space-x-4">
+                <a href="admin-dashboard.html"
+                    class="text-sm font-medium text-neutral-500 hover:text-primary-600">Dashboard</a>
+                <a href="student-list.html"
+                    class="text-sm font-medium text-neutral-500 hover:text-primary-600">Students</a>
+                <a href="#" class="text-sm font-medium text-primary-600">Staff</a>
+                <a href="#" class="text-sm font-medium text-neutral-500 hover:text-primary-600">Settings</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-3">
+            <div
+                class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs">
+                AD</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-auto p-6 md:p-8">
+
+        <div class="max-w-7xl mx-auto">
+            <!-- Page Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold text-neutral-900">Staff Management</h1>
+                    <p class="text-neutral-500 text-sm mt-1">Manage teachers, admins, and their subject/class
+                        assignments.</p>
+                </div>
+                <button
+                    class="px-4 py-2 bg-primary-600 text-white font-medium rounded-md text-sm hover:bg-primary-700 shadow-sm flex items-center">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Add New Staff
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="bg-white p-4 rounded-lg border border-neutral-200 mb-6 shadow-sm flex gap-4">
+                <div class="relative flex-1">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="h-5 w-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </span>
+                    <input type="text"
+                        class="w-full pl-10 pr-3 py-2 border border-neutral-300 rounded-md text-sm focus:ring-primary-500 focus:border-primary-500"
+                        placeholder="Search staff...">
+                </div>
+                <select class="w-48 pl-3 pr-10 py-2 border border-neutral-300 rounded-md text-sm bg-white">
+                    <option value="">All Roles</option>
+                    <option value="admin">Administrator</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+            </div>
+
+            <!-- Data Table -->
+            <div class="bg-white rounded-lg border border-neutral-200 shadow-sm overflow-hidden">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-neutral-50 text-neutral-500 border-b border-neutral-200">
+                        <tr>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs">Staff Name</th>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs">Role</th>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs">Assignments</th>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs">Status</th>
+                            <th class="px-6 py-3 font-medium uppercase tracking-wider text-xs text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-neutral-200">
+
+                        <!-- Row 1 -->
+                        <tr class="hover:bg-neutral-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <div
+                                            class="h-10 w-10 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-600 font-bold">
+                                            MO
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-neutral-900">Mr. Okafor</div>
+                                        <div class="text-neutral-500 text-xs">okafor.c@obhis.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium border border-blue-100">Teacher</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex flex-wrap gap-2 text-xs">
+                                    <span
+                                        class="px-2 py-1 bg-neutral-100 border border-neutral-200 rounded text-neutral-600">Mathematics
+                                        (JSS 1)</span>
+                                    <span
+                                        class="px-2 py-1 bg-neutral-100 border border-neutral-200 rounded text-neutral-600">Mathematics
+                                        (JSS 2)</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium border border-green-100">Active</span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <button
+                                    class="text-primary-600 hover:text-primary-900 font-medium text-sm mr-3">Edit</button>
+                                <button class="text-neutral-400 hover:text-red-600 text-sm">Deactivate</button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 2 -->
+                        <tr class="hover:bg-neutral-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <div
+                                            class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 font-bold">
+                                            MC
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-neutral-900">Miss Chinelo</div>
+                                        <div class="text-neutral-500 text-xs">chinelo.n@obhis.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium border border-blue-100">Form
+                                    Teacher</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex flex-wrap gap-2 text-xs">
+                                    <span
+                                        class="px-2 py-1 bg-yellow-50 border border-yellow-200 rounded text-yellow-700 font-bold">Class:
+                                        JSS 1 Gold</span>
+                                    <span
+                                        class="px-2 py-1 bg-neutral-100 border border-neutral-200 rounded text-neutral-600">English
+                                        (JSS 1)</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium border border-green-100">Active</span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <button
+                                    class="text-primary-600 hover:text-primary-900 font-medium text-sm mr-3">Edit</button>
+                                <button class="text-neutral-400 hover:text-red-600 text-sm">Deactivate</button>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3 -->
+                        <tr class="hover:bg-neutral-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="h-10 w-10 flex-shrink-0">
+                                        <div
+                                            class="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center text-red-600 font-bold">
+                                            SJ
+                                        </div>
+                                    </div>
+                                    <div class="ml-4">
+                                        <div class="font-medium text-neutral-900">Sarah Johnson</div>
+                                        <div class="text-neutral-500 text-xs">sarah.j@obhis.com</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-red-50 text-red-700 rounded-full text-xs font-medium border border-red-100">Admin</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="text-xs text-neutral-400 italic">Full System Access</span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span
+                                    class="px-2 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium border border-green-100">Active</span>
+                            </td>
+                            <td class="px-6 py-4 text-right">
+                                <button
+                                    class="text-primary-600 hover:text-primary-900 font-medium text-sm mr-3">Edit</button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+
+</html>
