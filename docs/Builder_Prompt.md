@@ -11,25 +11,26 @@ This document provides special instructions for the Builder agent (vibe-code) wh
 ### Next.js 15 App Router
 - Use Server Components by default for data fetching
 - Add `'use client'` only for interactive components
-- Use Route Handlers for all API endpoints in `app/api/`
+- Use Route Handlers for webhooks and external integrations only
 - Implement loading.tsx and error.tsx for each route segment
 
-### Prisma + PostgreSQL
-- Schema is defined in docs/plan.md (Prisma models section)
-- Run `npx prisma generate` after any schema changes
-- Use transactions for multi-step operations
-- Soft deletes for Users (isActive field)
+### Convex (Backend/Database/Auth)
+- Schema is defined in `convex/schema.ts`
+- Run `npx convex dev` during development for hot-reload
+- Use queries for data fetching, mutations for writes
+- Real-time subscriptions with `useQuery` hook
+- Authentication via Convex Auth with Clerk
 
 ### Authentication
-- JWT tokens stored in httpOnly cookies
+- Convex Auth with Clerk for secure authentication
 - Middleware for route protection
 - Role-based dashboard routing
-- Session context via Prisma user lookup
+- Session context via `useAuth` hook from Convex
 
 ### PDF Generation
 - Use Puppeteer for report card generation
 - HTML template must match existing Excel format exactly
-- Store generated PDFs in cloud storage (Cloudinary/AWS S3)
+- Store generated PDFs in Convex file storage or cloud storage
 
 ---
 
@@ -126,15 +127,9 @@ Implement in this order for Minimum Usable State:
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # Root layout with auth provider
+│   ├── layout.tsx              # Root layout with ConvexProvider
 │   ├── page.tsx                # Landing/redirect page
 │   ├── login/page.tsx          # Login page
-│   ├── api/
-│   │   ├── auth/
-│   │   │   ├── login/route.ts
-│   │   │   ├── logout/route.ts
-│   │   │   └── me/route.ts
-│   │   └── ...
 │   ├── admin/
 │   │   ├── page.tsx            # Admin dashboard
 │   │   ├── students/
@@ -147,24 +142,29 @@ src/
 │   │   └── page.tsx            # Parent dashboard
 │   └── student/
 │       └── page.tsx            # Student dashboard
+├── convex/
+│   ├── schema.ts               # Database schema
+│   ├── users.ts                # User queries/mutations
+│   ├── students.ts             # Student queries/mutations
+│   ├── sessions.ts             # Academic session functions
+│   ├── scores.ts               # Score entry functions
+│   └── auth.config.ts          # Auth configuration
 ├── lib/
-│   ├── db.ts                   # Prisma client
 │   ├── auth.ts                 # Auth utilities
 │   └── utils.ts                # Helper functions
-├── middleware.ts               # Auth middleware
-└── prisma/
-    └── schema.prisma           # Database schema
+└── middleware.ts               # Auth middleware
 ```
 
 ---
 
 ## Warnings & Gotchas
 
-1. **Do not skip the Prisma schema setup** - All features depend on the database
+1. **Do not skip the Convex schema setup** - All features depend on the database
 2. **Verify TypeScript after every file** - Run `npx tsc --noEmit`
 3. **Score validation is strict** - Invalid scores break the grading logic
 4. **Position calculation requires all class results** - Handle partial data gracefully
 5. **Report card format is critical** - Stakeholders expect exact match to current Excel
+6. **Convex is real-time** - Use `useQuery` for live data updates
 
 ---
 

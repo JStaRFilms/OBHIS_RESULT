@@ -1,0 +1,9 @@
+{
+    "name": "OBHIS_RESULT",
+    "slug": "2026-02-16_OBHIS_RESULT",
+    "type": "Code",
+    "created": "2026-02-16",
+    "client": "OBHIS",
+    "template": "plain_code",
+    "root": "C:\\CreativeOS\\01_Projects\\Code\\Clients\\OBHIS\\2026-02-16_OBHIS_RESULT"
+}

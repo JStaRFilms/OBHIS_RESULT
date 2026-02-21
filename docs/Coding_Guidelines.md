@@ -6,7 +6,7 @@
 
 ## Project: OBHIS Result Management System
 
-**Tech Stack:** Next.js 15, TypeScript, Tailwind CSS v4, Prisma, PostgreSQL
+**Tech Stack:** Next.js 15, TypeScript, Tailwind CSS v4, Convex (backend/database/auth)
 
 ---
 
@@ -90,7 +90,7 @@ Before implementing any non-trivial feature:
 
 ### Tools That Help
 
-- **Prisma**: Type-safe database access
+- **Convex**: Type-safe real-time database with queries and mutations
 - **Server Components**: Backend code returns UI with type safety
 - **Zod**: Runtime validation that generates types
 
@@ -280,46 +280,57 @@ export function useStudents(classId?: string) {
 
 ## Backend / API Design
 
-### Service Layer Pattern
+### Convex Function Pattern
 
 ```
-Route Handler (route.ts)     →  Controller (parse, respond)
+Convex Query/Mutation        →  Real-time data fetching & mutations
          ↓
-Service (*.service.ts)       →  Business logic
+convex/ functions            →  Business logic with type safety
          ↓
-Database (Prisma)            →  Data access
+Convex Database              →  Real-time synced data
 ```
 
 ### Example
 
 ```tsx
-// app/api/students/route.ts (Controller)
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const classId = searchParams.get('classId');
-  const students = await studentService.getStudents(classId);
-  return NextResponse.json({ data: students });
-}
+// convex/students.ts (Convex Functions)
+import { query, mutation } from "./_generated/server";
+import { v } from "convex/values";
 
-export async function POST(request: Request) {
-  const body = await request.json();
-  const validated = createStudentSchema.parse(body);
-  const student = await studentService.createStudent(validated);
-  return NextResponse.json({ data: student }, { status: 201 });
-}
-
-// features/students/student.service.ts (Service)
-export const studentService = {
-  async getStudents(classId?: string | null) {
-    return db.student.findMany({
-      where: classId ? { currentClass: classId } : undefined,
-      include: { parents: true }
-    });
+export const getAll = query({
+  args: { classId: v.optional(v.string()) },
+  handler: async (ctx, args) => {
+    if (args.classId) {
+      return await ctx.db
+        .query("students")
+        .withIndex("by_class", (q) => q.eq("currentClass", args.classId))
+        .collect();
+    }
+    return await ctx.db.query("students").collect();
   },
-  async createStudent(data: CreateStudentInput) {
-    return db.student.create({ data });
-  }
-};
+});
+
+export const create = mutation({
+  args: {
+    firstName: v.string(),
+    lastName: v.string(),
+    currentClass: v.string(),
+    // ... other fields
+  },
+  handler: async (ctx, args) => {
+    return await ctx.db.insert("students", args);
+  },
+});
+
+// In Client Component
+import { useQuery, useMutation } from "convex/react";
+import { api } from "@/convex/_generated/api";
+
+function StudentList() {
+  const students = useQuery(api.students.getAll, { classId: "JSS1" });
+  const createStudent = useMutation(api.students.create);
+  // ...
+}
 ```
 
 ### Validation with Zod
@@ -352,13 +363,44 @@ export type CreateStudentInput = z.infer<typeof createStudentSchema>;
 
 ---
 
-## Database Rules (Prisma)
+## Database Rules (Convex)
+
+### Schema Definition
+
+```typescript
+// convex/schema.ts
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export default defineSchema({
+  students: defineTable({
+    regNo: v.string(),
+    firstName: v.string(),
+    lastName: v.string(),
+    currentClass: v.string(),
+    // ... other fields
+  }).index("by_regNo", ["regNo"])
+    .index("by_class", ["currentClass"]),
+  
+  subjectScores: defineTable({
+    studentId: v.id("students"),
+    termId: v.id("terms"),
+    subjectId: v.id("subjects"),
+    ca1: v.number(),
+    ca2: v.number(),
+    ca3: v.number(),
+    exam: v.number(),
+    total: v.number(),
+    grade: v.string(),
+    status: v.string(),
+  }).index("by_student_term_subject", ["studentId", "termId", "subjectId"]),
+});
+```
 
 ### After Schema Changes
 
 ```bash
-npx prisma generate    # Regenerate client
-npx prisma migrate dev --name describe_change  # Create migration
+npx convex dev    # Push schema changes and generate types
 ```
 
 ### Score Calculation Pattern
@@ -387,152 +429,129 @@ function calculateGrade(score: number): string {
 > See [`docs/design/Result_Management_Logic.md`](design/Result_Management_Logic.md) for full details.
 
 ```typescript
-// ✅ CORRECT: Subject-Centric Entry
+// convex/scores.ts - ✅ CORRECT: Subject-Centric Entry
 // Teacher selects subject + class, enters scores for ALL students
-async function enterSubjectScores(
-  teacherId: string,
-  subjectId: string,
-  classId: string,
-  termId: string,
-  scores: Array<{ studentId: string; ca1: number; ca2: number; ca3: number; exam: number }>
-) {
-  // 1. Verify teacher is assigned to this subject/class
-  const assignment = await db.subjectAssignment.findFirst({
-    where: {
-      teacherId,
-      subjectId,
-      classes: { has: classId }
+import { mutation } from "./_generated/server";
+import { v } from "convex/values";
+
+export const enterSubjectScores = mutation({
+  args: {
+    teacherId: v.id("teachers"),
+    subjectId: v.id("subjects"),
+    classId: v.string(),
+    termId: v.id("terms"),
+    scores: v.array(v.object({
+      studentId: v.id("students"),
+      ca1: v.number(),
+      ca2: v.number(),
+      ca3: v.number(),
+      exam: v.number(),
+    })),
+  },
+  handler: async (ctx, args) => {
+    // 1. Verify teacher is assigned to this subject/class
+    const assignment = await ctx.db
+      .query("subjectAssignments")
+      .withIndex("by_teacher_subject", (q) => 
+        q.eq("teacherId", args.teacherId).eq("subjectId", args.subjectId)
+      )
+      .first();
+    
+    if (!assignment || !assignment.classes.includes(args.classId)) {
+      throw new Error("Teacher not assigned to this subject/class");
     }
-  });
-  
-  if (!assignment) {
-    throw new Error('Teacher not assigned to this subject/class');
-  }
-  
-  // 2. Bulk upsert scores
-  const result = await db.$transaction(
-    scores.map(s =>
-      db.subjectScore.upsert({
-        where: {
-          studentId_termId_subjectId: {
-            studentId: s.studentId,
-            termId,
-            subjectId
-          }
-        },
-        create: {
+    
+    // 2. Bulk upsert scores
+    const results = [];
+    for (const s of args.scores) {
+      const total = s.ca1 + s.ca2 + s.ca3 + s.exam;
+      const grade = calculateGrade(total);
+      
+      // Check if score exists
+      const existing = await ctx.db
+        .query("subjectScores")
+        .withIndex("by_student_term_subject", (q) => 
+          q.eq("studentId", s.studentId)
+           .eq("termId", args.termId)
+           .eq("subjectId", args.subjectId)
+        )
+        .first();
+      
+      if (existing) {
+        await ctx.db.patch(existing._id, {
+          ca1: s.ca1, ca2: s.ca2, ca3: s.ca3, exam: s.exam,
+          total, grade,
+        });
+        results.push(existing._id);
+      } else {
+        const id = await ctx.db.insert("subjectScores", {
           studentId: s.studentId,
-          termId,
-          subjectId,
-          ca1: s.ca1,
-          ca2: s.ca2,
-          ca3: s.ca3,
-          exam: s.exam,
-          total: s.ca1 + s.ca2 + s.ca3 + s.exam,
-          grade: calculateGrade(s.ca1 + s.ca2 + s.ca3 + s.exam),
-          status: 'DRAFT',
-          enteredById: teacherId
-        },
-        update: {
-          ca1: s.ca1,
-          ca2: s.ca2,
-          ca3: s.ca3,
-          exam: s.exam,
-          total: s.ca1 + s.ca2 + s.ca3 + s.exam,
-          grade: calculateGrade(s.ca1 + s.ca2 + s.ca3 + s.exam)
-        }
-      })
-    )
-  );
-  
-  return result;
-}
+          termId: args.termId,
+          subjectId: args.subjectId,
+          ca1: s.ca1, ca2: s.ca2, ca3: s.ca3, exam: s.exam,
+          total, grade,
+          status: "DRAFT",
+          enteredById: args.teacherId,
+        });
+        results.push(id);
+      }
+    }
+    
+    return results;
+  },
+});
 
 // ❌ WRONG: Student-Centric Entry
 // Do NOT build interfaces where teacher selects student and enters all subjects
-async function enterStudentScores_WRONG(
-  teacherId: string,
-  studentId: string,
-  scores: Array<{ subjectId: string; ca1: number; ca2: number; ca3: number; exam: number }>
-) {
-  // This is WRONG - teachers can only enter scores for subjects they teach
-  // They cannot enter scores for all subjects for a student
-  throw new Error('Student-centric entry is not supported');
-}
 ```
 
 ### Data Model for Subject-Centric Entry
 
-```prisma
-// Primary entry point - SubjectScore
-model SubjectScore {
-  id          String   @id @default(uuid())
-  studentId   String
-  student     Student  @relation(...)
-  termId      String
-  term        Term     @relation(...)
-  subjectId   String
-  subject     Subject  @relation(...)
+```typescript
+// convex/schema.ts - Primary entry point: subjectScores table
+subjectScores: defineTable({
+  studentId: v.id("students"),
+  termId: v.id("terms"),
+  subjectId: v.id("subjects"),
   
   // Scores
-  ca1         Int      @default(0)  // Max 20
-  ca2         Int      @default(0)  // Max 20
-  ca3         Int      @default(0)  // Max 20
-  exam        Int      @default(0)  // Max 40
-  total       Int      // Calculated: ca1 + ca2 + ca3 + exam
-  grade       String   // Calculated from total
+  ca1: v.number(),      // Max 20
+  ca2: v.number(),      // Max 20
+  ca3: v.number(),      // Max 20
+  exam: v.number(),     // Max 40
+  total: v.number(),    // Calculated: ca1 + ca2 + ca3 + exam
+  grade: v.string(),    // Calculated from total
   
   // Status (per subject)
-  status      SubjectScoreStatus @default(DRAFT)
-  enteredById String
-  enteredBy   User     @relation(...)
-  approvedById String?
-  approvedAt  DateTime?
-  rejectedById String?
-  rejectedAt  DateTime?
-  rejectionReason String?
-  
-  @@unique([studentId, termId, subjectId])
-}
+  status: v.string(),   // "DRAFT" | "SUBMITTED" | "APPROVED" | "REJECTED"
+  enteredById: v.id("users"),
+  approvedById: v.optional(v.id("users")),
+  approvedAt: v.optional(v.number()),
+  rejectedById: v.optional(v.id("users")),
+  rejectedAt: v.optional(v.number()),
+  rejectionReason: v.optional(v.string()),
+}).index("by_student_term_subject", ["studentId", "termId", "subjectId"]);
 
-// Aggregated result - TermResult
-model TermResult {
-  id          String   @id @default(uuid())
-  studentId   String
-  student     Student  @relation(...)
-  termId      String
-  term        Term     @relation(...)
+// Aggregated result: termResults table
+termResults: defineTable({
+  studentId: v.id("students"),
+  termId: v.id("terms"),
   
-  // Aggregated scores (calculated from SubjectScore)
-  totalScore  Int
-  averageScore Float
-  position    Int?
-  totalStudents Int?
+  // Aggregated scores (calculated from subjectScores)
+  totalScore: v.number(),
+  averageScore: v.number(),
+  position: v.optional(v.number()),
+  totalStudents: v.optional(v.number()),
   
   // Status (aggregated)
-  status      TermResultStatus @default(INCOMPLETE)
+  status: v.string(),  // "INCOMPLETE" | "COMPLETE" | "PUBLISHED"
   
   // Psychomotor & Affective (entered by Form Teacher)
-  psychomotor Json?
-  affectiveDomain Json?
-  teacherComment String?
-  headTeacherComment String?
-  
-  @@unique([studentId, termId])
-}
-
-enum SubjectScoreStatus {
-  DRAFT      // Teacher is entering
-  SUBMITTED  // Submitted for approval
-  APPROVED   // Admin approved
-  REJECTED   // Admin rejected
-}
-
-enum TermResultStatus {
-  INCOMPLETE // Not all subjects submitted
-  COMPLETE   // All subjects approved
-  PUBLISHED  // Visible to parents
-}
+  psychomotor: v.optional(v.object({...})),
+  affectiveDomain: v.optional(v.object({...})),
+  teacherComment: v.optional(v.string()),
+  headTeacherComment: v.optional(v.string()),
+}).index("by_student_term", ["studentId", "termId"]);
 ```
 
 ---
@@ -600,6 +619,5 @@ git stash pop
 | `python scripts/vibe-verify.py --quick` | Quick check (no build) |
 | `npm run lint` | Check code style |
 | `npm run build` | Full production build |
-| `npx prisma generate` | After schema changes |
-| `npx prisma migrate dev` | Apply DB migrations |
-| `npx prisma studio` | Open database GUI |
+| `npx convex dev` | Start Convex dev + push schema |
+| `npx convex deploy` | Deploy to production |

@@ -4,7 +4,7 @@
 
 **Name:** OBHIS Result Management System (OBHIS-RMS)  
 **Mission:** A comprehensive result management system for Olive Blessed Crest Academyes score entry, report card generation, and performance analytics.  
-**Tech Stack:** Next.js 15, TypeScript, Tailwind CSS v4, Prisma ORM, PostgreSQL, Puppeteer (PDF), Zustand (State)
+**Tech Stack:** Next.js 15, TypeScript, Tailwind CSS v4, Convex (backend/database/auth), Puppeteer (PDF), Zustand (State)
 
 ---
 
@@ -153,8 +153,7 @@
 ## Non-Functional Requirements
 
 ### Security
-- Password hashing with bcrypt (12 salt rounds)
-- JWT-based authentication with 24-hour token expiry
+- Convex Auth with Clerk for secure authentication
 - Role-based access control (RBAC)
 - Input validation on all forms using Zod
 - HTTPS-only in production
@@ -202,9 +201,9 @@
 - **Charts:** Recharts
 
 ### Backend
-- **API:** Next.js Route Handlers (app/api/)
-- **ORM:** Prisma 5.x
-- **Database:** PostgreSQL 15+
+- **Platform:** Convex (serverless functions, real-time database)
+- **Auth:** Convex Auth with Clerk
+- **Database:** Convex (real-time, serverless)
 - **PDF:** Puppeteer (HTML → PDF)
 
 ### Database Schema (Core Entities)
