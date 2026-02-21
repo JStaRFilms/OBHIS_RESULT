@@ -16,54 +16,54 @@ This orchestrator session coordinates the implementation of the Olive Blessed Cr
 
 | # | Task File | Status | Assigned To | Priority |
 |---|-----------|--------|-------------|----------|
-| 1 | FR-001 - Email-based Login | Pending | vibe-code | P0 |
-| 2 | FR-002 - Role-Based Dashboard Routing | Pending | vibe-code | P0 |
-| 3 | FR-003 - Session Management | Pending | vibe-code | P0 |
-| 4 | FR-004 - Password Reset | Pending | vibe-code | P2 |
-| 5 | FR-005 - Student Registration | Pending | vibe-code | P0 |
-| 6 | FR-006 - Auto-Generate Registration Number | Pending | vibe-code | P0 |
-| 7 | FR-007 - Student Profile Management | Pending | vibe-code | P0 |
-| 8 | FR-008 - Parent-Student Linking | Pending | vibe-code | P0 |
-| 9 | FR-009 - Student Search & Filtering | Pending | vibe-code | P0 |
-| 10 | FR-010 - Bulk Student Import | Pending | vibe-code | P2 |
-| 11 | FR-011 - Class Promotion Workflow | Pending | vibe-code | P2 |
-| 12 | FR-012 - Academic Session Management | Pending | vibe-code | P0 |
-| 13 | FR-013 - Term Management | Pending | vibe-code | P0 |
-| 14 | FR-014 - Subject Management | Pending | vibe-code | P0 |
-| 15 | FR-015 - Subject-Teacher Assignment | Pending | vibe-code | P0 |
-| 16 | FR-016 - Grading Scale Configuration | Pending | vibe-code | P0 |
-| 17 | FR-017 - Score Entry Form | Pending | vibe-code | P0 |
-| 18 | FR-018 - Auto-Calculation of Totals & Grades | Pending | vibe-code | P0 |
-| 19 | FR-019 - Psychomotor Skills Assessment | Pending | vibe-code | P0 |
-| 20 | FR-020 - Affective Domain Assessment | Pending | vibe-code | P0 |
-| 21 | FR-021 - Teacher Comments | Pending | vibe-code | P0 |
-| 22 | FR-022 - Draft/Submit Workflow | Pending | vibe-code | P0 |
-| 23 | FR-023 - Mid-Term Report Entry | Pending | vibe-code | P2 |
-| 24 | FR-024 - Admin Approval Queue | Pending | vibe-code | P0 |
-| 25 | FR-025 - Result Review Interface | Pending | vibe-code | P0 |
-| 26 | FR-026 - Approve/Reject Results | Pending | vibe-code | P0 |
-| 27 | FR-027 - Position Calculation | Pending | vibe-code | P0 |
-| 28 | FR-028 - Publish Results | Pending | vibe-code | P0 |
-| 29 | FR-029 - Result Modification Post-Publish | Pending | vibe-code | P2 |
-| 30 | FR-030 - PDF Report Card Generation | Pending | vibe-code | P0 |
-| 31 | FR-031 - Report Card Preview | Pending | vibe-code | P0 |
-| 32 | FR-032 - Batch Report Generation | Pending | vibe-code | P2 |
-| 33 | FR-033 - Head Teacher Comments | Pending | vibe-code | P0 |
-| 34 | FR-034 - Parent Dashboard | Pending | vibe-code | P0 |
-| 35 | FR-035 - Student Dashboard | Pending | vibe-code | P0 |
-| 36 | FR-036 - Term Comparison View | Pending | vibe-code | P2 |
-| 37 | FR-037 - Performance Charts | Pending | vibe-code | P2 |
-| 38 | FR-038 - Admin Analytics Dashboard | Pending | vibe-code | P2 |
-| 39 | FR-039 - Class Performance Overview | Pending | vibe-code | P2 |
-| 40 | FR-040 - Teacher Activity Monitor | Pending | vibe-code | P2 |
-| 41 | FR-041 - Student Performance Trends | Pending | vibe-code | P2 |
-| 42 | FR-042 - Attendance Tracking | Pending | vibe-code | P2 |
-| 43 | FR-043 - Discipline Records | Pending | vibe-code | P2 |
-| 44 | FR-044 - User Management | Pending | vibe-code | P0 |
-| 45 | FR-045 - Teacher Management | Pending | vibe-code | P0 |
-| 46 | FR-046 - Parent Management | Pending | vibe-code | P0 |
-| 47 | FR-047 - System Configuration | Pending | vibe-code | P0 |
-| 48 | FR-048 - Audit Logs | Pending | vibe-code | P2 |
+| 1 | [01_FR-001_email-login.task.md](pending/01_FR-001_email-login.task.md) | Pending | vibe-code | P0 |
+| 2 | [02_FR-002_role-dashboard-routing.task.md](pending/02_FR-002_role-dashboard-routing.task.md) | Pending | vibe-code | P0 |
+| 3 | [03_FR-003_session-management.task.md](pending/03_FR-003_session-management.task.md) | Pending | vibe-code | P0 |
+| 4 | [04_FR-004_password-reset.task.md](pending/04_FR-004_password-reset.task.md) | Pending | vibe-code | P2 |
+| 5 | [05_FR-005_student-registration.task.md](pending/05_FR-005_student-registration.task.md) | Pending | vibe-code | P0 |
+| 6 | [06_FR-006_auto-generate-regno.task.md](pending/06_FR-006_auto-generate-regno.task.md) | Pending | vibe-code | P0 |
+| 7 | [07_FR-007_student-profile-management.task.md](pending/07_FR-007_student-profile-management.task.md) | Pending | vibe-code | P0 |
+| 8 | [08_FR-008_parent-student-linking.task.md](pending/08_FR-008_parent-student-linking.task.md) | Pending | vibe-code | P0 |
+| 9 | [09_FR-009_student-search-filtering.task.md](pending/09_FR-009_student-search-filtering.task.md) | Pending | vibe-code | P0 |
+| 10 | [10_FR-010_bulk-student-import.task.md](pending/10_FR-010_bulk-student-import.task.md) | Pending | vibe-code | P2 |
+| 11 | [11_FR-011_class-promotion-workflow.task.md](pending/11_FR-011_class-promotion-workflow.task.md) | Pending | vibe-code | P2 |
+| 12 | [12_FR-012_academic-session-management.task.md](pending/12_FR-012_academic-session-management.task.md) | Pending | vibe-code | P0 |
+| 13 | [13_FR-013_term-management.task.md](pending/13_FR-013_term-management.task.md) | Pending | vibe-code | P0 |
+| 14 | [14_FR-014_subject-management.task.md](pending/14_FR-014_subject-management.task.md) | Pending | vibe-code | P0 |
+| 15 | [15_FR-015_subject-teacher-assignment.task.md](pending/15_FR-015_subject-teacher-assignment.task.md) | Pending | vibe-code | P0 |
+| 16 | [16_FR-016_grading-scale-configuration.task.md](pending/16_FR-016_grading-scale-configuration.task.md) | Pending | vibe-code | P0 |
+| 17 | [17_FR-017_score-entry-form.task.md](pending/17_FR-017_score-entry-form.task.md) | Pending | vibe-code | P0 |
+| 18 | [18_FR-018_auto-calculation-totals-grades.task.md](pending/18_FR-018_auto-calculation-totals-grades.task.md) | Pending | vibe-code | P0 |
+| 19 | [19_FR-019_psychomotor-skills-assessment.task.md](pending/19_FR-019_psychomotor-skills-assessment.task.md) | Pending | vibe-code | P0 |
+| 20 | [20_FR-020_affective-domain-assessment.task.md](pending/20_FR-020_affective-domain-assessment.task.md) | Pending | vibe-code | P0 |
+| 21 | [21_FR-021_teacher-comments.task.md](pending/21_FR-021_teacher-comments.task.md) | Pending | vibe-code | P0 |
+| 22 | [22_FR-022_draft-submit-workflow.task.md](pending/22_FR-022_draft-submit-workflow.task.md) | Pending | vibe-code | P0 |
+| 23 | [23_FR-023_mid-term-report-entry.task.md](pending/23_FR-023_mid-term-report-entry.task.md) | Pending | vibe-code | P2 |
+| 24 | [24_FR-024_admin-approval-queue.task.md](pending/24_FR-024_admin-approval-queue.task.md) | Pending | vibe-code | P0 |
+| 25 | [25_FR-025_result-review-interface.task.md](pending/25_FR-025_result-review-interface.task.md) | Pending | vibe-code | P0 |
+| 26 | [26_FR-026_approve-reject-results.task.md](pending/26_FR-026_approve-reject-results.task.md) | Pending | vibe-code | P0 |
+| 27 | [27_FR-027_position-calculation.task.md](pending/27_FR-027_position-calculation.task.md) | Pending | vibe-code | P0 |
+| 28 | [28_FR-028_publish-results.task.md](pending/28_FR-028_publish-results.task.md) | Pending | vibe-code | P0 |
+| 29 | [29_FR-029_result-modification-post-publish.task.md](pending/29_FR-029_result-modification-post-publish.task.md) | Pending | vibe-code | P2 |
+| 30 | [30_FR-030_pdf-report-card-generation.task.md](pending/30_FR-030_pdf-report-card-generation.task.md) | Pending | vibe-code | P0 |
+| 31 | [31_FR-031_report-card-preview.task.md](pending/31_FR-031_report-card-preview.task.md) | Pending | vibe-code | P0 |
+| 32 | [32_FR-032_batch-report-generation.task.md](pending/32_FR-032_batch-report-generation.task.md) | Pending | vibe-code | P2 |
+| 33 | [33_FR-033_head-teacher-comments.task.md](pending/33_FR-033_head-teacher-comments.task.md) | Pending | vibe-code | P0 |
+| 34 | [34_FR-034_parent-dashboard.task.md](pending/34_FR-034_parent-dashboard.task.md) | Pending | vibe-code | P0 |
+| 35 | [35_FR-035_student-dashboard.task.md](pending/35_FR-035_student-dashboard.task.md) | Pending | vibe-code | P0 |
+| 36 | [36_FR-036_term-comparison-view.task.md](pending/36_FR-036_term-comparison-view.task.md) | Pending | vibe-code | P2 |
+| 37 | [37_FR-037_performance-charts.task.md](pending/37_FR-037_performance-charts.task.md) | Pending | vibe-code | P2 |
+| 38 | [38_FR-038_admin-analytics-dashboard.task.md](pending/38_FR-038_admin-analytics-dashboard.task.md) | Pending | vibe-code | P2 |
+| 39 | [39_FR-039_class-performance-overview.task.md](pending/39_FR-039_class-performance-overview.task.md) | Pending | vibe-code | P2 |
+| 40 | [40_FR-040_teacher-activity-monitor.task.md](pending/40_FR-040_teacher-activity-monitor.task.md) | Pending | vibe-code | P2 |
+| 41 | [41_FR-041_student-performance-trends.task.md](pending/41_FR-041_student-performance-trends.task.md) | Pending | vibe-code | P2 |
+| 42 | [42_FR-042_attendance-tracking.task.md](pending/42_FR-042_attendance-tracking.task.md) | Pending | vibe-code | P2 |
+| 43 | [43_FR-043_discipline-records.task.md](pending/43_FR-043_discipline-records.task.md) | Pending | vibe-code | P2 |
+| 44 | [44_FR-044_user-management.task.md](pending/44_FR-044_user-management.task.md) | Pending | vibe-code | P0 |
+| 45 | [45_FR-045_teacher-management.task.md](pending/45_FR-045_teacher-management.task.md) | Pending | vibe-code | P0 |
+| 46 | [46_FR-046_parent-management.task.md](pending/46_FR-046_parent-management.task.md) | Pending | vibe-code | P0 |
+| 47 | [47_FR-047_system-configuration.task.md](pending/47_FR-047_system-configuration.task.md) | Pending | vibe-code | P0 |
+| 48 | [48_FR-048_audit-logs.task.md](pending/48_FR-048_audit-logs.task.md) | Pending | vibe-code | P2 |
 
 ---
 
