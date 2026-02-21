@@ -322,7 +322,31 @@ export const getForClass = query({
             };
         }
 
-        // Fall back to default scale
-        return await getDefault(ctx, {});
+        // Fall back to default scale (inline logic since getDefault is a registered query)
+        const defaultScale = await ctx.db
+            .query("gradingScales")
+            .withIndex("by_default", (q) => q.eq("isDefault", true))
+            .first();
+
+        if (!defaultScale) return null;
+
+        const defaultRanges = await ctx.db
+            .query("gradeRanges")
+            .withIndex("by_scale", (q) => q.eq("scaleId", defaultScale._id))
+            .collect();
+
+        return {
+            id: defaultScale._id,
+            name: defaultScale.name,
+            applicableClasses: defaultScale.applicableClasses,
+            isDefault: defaultScale.isDefault,
+            ranges: defaultRanges.map(r => ({
+                id: r._id,
+                grade: r.grade,
+                minScore: r.minScore,
+                maxScore: r.maxScore,
+                remark: r.remark,
+            })),
+        };
     },
 });

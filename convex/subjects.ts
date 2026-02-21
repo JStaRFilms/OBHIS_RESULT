@@ -84,7 +84,7 @@ export const create = mutation({
     args: {
         name: v.string(),
         code: v.string(),
-        category: v.string(),
+        category: v.union(v.literal("CORE"), v.literal("ELECTIVE"), v.literal("VOCATIONAL"), v.literal("SPECIAL")),
         ca1MaxScore: v.optional(v.number()),
         ca2MaxScore: v.optional(v.number()),
         ca3MaxScore: v.optional(v.number()),

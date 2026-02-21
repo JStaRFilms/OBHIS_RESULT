@@ -58,7 +58,7 @@ export default function StudentDashboard() {
 
     // Fetch student record
     const studentData = useConvexQuery(api.portal.getMyStudentRecord, {})
-    const student: StudentRecord | null = studentData
+    const student: StudentRecord | null = studentData ?? null
 
     // Fetch all terms
     const termsData = useConvexQuery(api.portal.getAllTermsWithSession, {})

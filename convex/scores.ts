@@ -85,7 +85,7 @@ export const getByTerm = query({
 export const getByTermAndStatus = query({
     args: {
         termId: v.id("terms"),
-        status: v.string(),
+        status: v.union(v.literal("DRAFT"), v.literal("SUBMITTED"), v.literal("APPROVED"), v.literal("REJECTED")),
     },
     handler: async (ctx, args) => {
         const scores = await ctx.db

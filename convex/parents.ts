@@ -157,7 +157,7 @@ export const linkToStudent = mutation({
     args: {
         parentId: v.id("parents"),
         studentId: v.id("students"),
-        relationship: v.string(),
+        relationship: v.union(v.literal("FATHER"), v.literal("MOTHER"), v.literal("GUARDIAN"), v.literal("OTHER")),
         isPrimary: v.optional(v.boolean()),
     },
     handler: async (ctx, args) => {

@@ -44,7 +44,7 @@ export const getById = query({
 // Get all users (admin only)
 export const getAll = query({
     args: {
-        role: v.optional(v.string()),
+        role: v.optional(v.union(v.literal("ADMIN"), v.literal("TEACHER"), v.literal("PARENT"), v.literal("STUDENT"))),
         isActive: v.optional(v.boolean()),
     },
     handler: async (ctx, args) => {
@@ -144,7 +144,7 @@ export const remove = mutation({
 
 // Get users by role
 export const getByRole = query({
-    args: { role: v.string() },
+    args: { role: v.union(v.literal("ADMIN"), v.literal("TEACHER"), v.literal("PARENT"), v.literal("STUDENT")) },
     handler: async (ctx, args) => {
         const users = await ctx.db
             .query("users")

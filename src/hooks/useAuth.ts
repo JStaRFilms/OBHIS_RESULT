@@ -69,7 +69,7 @@ export function useAuth(): UseAuthReturn {
     }, [signOut, router])
 
     return {
-        user: currentUser || null,
+        user: currentUser ? { ...currentUser, name: currentUser.name ?? null } : null,
         isLoading,
         isAuthenticated: currentUser !== null,
         error: null,

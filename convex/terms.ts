@@ -98,7 +98,7 @@ export const getBySession = query({
 export const create = mutation({
     args: {
         sessionId: v.id("academicSessions"),
-        name: v.string(),
+        name: v.union(v.literal("FIRST"), v.literal("SECOND"), v.literal("THIRD")),
         startDate: v.number(),
         endDate: v.number(),
         nextTermBegins: v.optional(v.number()),
