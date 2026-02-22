@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0b1221;
+  --color-border: #e5e7eb;
+  --color-ring: #3b82f6;
+  
+  /* OBHIS Brand colors */
+  --color-primary: #22c55e;     /* Green - school color */
+  --color-secondary: #3b82f6;   /* Blue */
+  
+  /* Grade colors */
+  --color-grade-a: #22c55e;
+  --color-grade-b: #3b82f6;
+  --color-grade-c: #eab308;
+  --color-grade-d: #f97316;
+  --color-grade-f: #ef4444;
+}
+
+@theme .dark {
+  --color-background: #0b1221;
+  --color-foreground: #f3f4f6;
+  --color-border: #374151;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
